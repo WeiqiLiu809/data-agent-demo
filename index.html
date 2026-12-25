@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Agent · 经营分析工作台</title>
+<style>
+:root{--ink:#182638;--mute:#657485;--soft:#8a97a7;--br:#e4e9ed;--paper:#f6f8fa;--teal:#00877f;--green:#006e68;--light:#e2f5f2;--bar:#1aafa2;--warn:#ab5d15;--nav:224px;--head:65px}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:white;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;white-space:nowrap;padding:6px 9px;transition:background .14s,color .14s}button:hover{background:#edf2f4;color:var(--green)}button:disabled{opacity:.47;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:2px solid #169a95;outline-offset:2px}input,textarea,select{padding:9px 11px;border:1px solid #dbe2e8;border-radius:8px;outline:none;width:100%;background:white}input:focus,textarea:focus,select:focus,.composer:focus-within{border-color:#6cbfb7;box-shadow:0 0 0 3px #008e810d}input[type=checkbox]{width:auto;accent-color:var(--teal)}textarea{resize:vertical}a{color:var(--teal)}.ico{width:18px;height:18px;flex:none;vertical-align:-4px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.row,.wrap,.between,.stack,.shell{display:flex;align-items:center;gap:10px}.wrap{flex-wrap:wrap}.between{justify-content:space-between}.stack{flex-direction:column;align-items:stretch;gap:16px}.grow{flex:1;min-width:0}.small,small{font-size:12px}.sub{font-size:13px;color:var(--mute)}.muted{color:var(--mute)}.accent{color:var(--teal)}.warn{color:var(--warn)}.b{font-weight:600}.sp{margin-top:16px}.gap{margin-top:9px}.cut{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.line{height:1px;background:var(--br);margin:20px 0}h1{font-size:23px;letter-spacing:-.4px;line-height:1.5}h2{font-size:18px;line-height:1.5}h3{font-size:15px}.btn,.primary,.soft{font-size:13px;font-weight:500;min-height:35px;padding:7px 13px;border:1px solid var(--br);background:white}.primary{background:var(--teal);color:white;border-color:var(--teal);box-shadow:0 1px 2px #004b4620}.primary:hover{background:var(--green);color:white}.soft{color:var(--green);background:#edf9f7;border-color:#d2eee9}.soft:hover{background:#d9f4f0}.ic{padding:7px;color:var(--mute)}.link{font-size:13px;padding:3px 4px;color:var(--green)}.tag{display:inline-flex;align-items:center;gap:5px;background:#eff3f6;color:var(--mute);font-size:12px;border-radius:6px;line-height:1.6;padding:2px 7px;font-weight:500;white-space:nowrap}.good{background:#e5f7f3;color:#007b70}.gold{background:#fff3e4;color:var(--warn)}.dot{width:7px;height:7px;background:var(--bar);border-radius:50%;display:inline-block;flex:none}
+.shell{height:100dvh;align-items:stretch;gap:0}.nav{background:#f5f8fa;border-right:1px solid var(--br);width:var(--nav);padding:0 14px 14px;display:flex;flex-direction:column;flex:none;overflow:auto}.brand{height:76px;gap:9px;padding:0 7px;flex:none}.brand b{font-size:20px;letter-spacing:-.5px}.brand span{font-size:15px;letter-spacing:-.55px;font-weight:600;margin-left:5px}.brand svg{width:32px}.nav .new{margin:7px 1px 22px;height:42px;flex:none;font-size:14px;border-radius:10px}.nav .tab,.hist{width:100%;justify-content:flex-start;text-align:left;gap:12px;height:42px;flex:none;font-weight:500;padding:0 13px;margin:1px 0;color:#445265}.nav .tab.on,.hist.on{color:var(--green);background:#dff2ef;font-weight:600}.nav .tab .ico{width:19px;height:19px}.nav .line{margin:20px 8px}.nav .section{padding:4px 12px 9px;color:#8995a3;font-size:12px;letter-spacing:.35px}.hist{font-size:13px;font-weight:400;gap:9px;height:36px;padding:0 11px;color:#536173}.hist .ico{width:15px;color:#8694a1}.hist.on{background:#e8eef2;color:#263b4c;font-weight:500}.nav .bottom{margin-top:auto;padding-top:36px}.profile{padding:14px 7px 2px;border-top:1px solid var(--br);margin-top:12px;cursor:pointer;width:100%;text-align:left;border-radius:0}.avatar{height:33px;width:33px;border-radius:50%;background:#d9eee9;color:#047168;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}.profile div{line-height:1.4}.profile small{color:var(--mute);font-size:11px}
+main{min-width:0;flex:1;display:flex;flex-direction:column}.top{border-bottom:1px solid var(--br);height:var(--head);flex:none;padding:0 26px 0 20px}.top h3{font-size:16px}.vline{width:1px;height:16px;background:var(--br);margin:0 3px}.top .ic .ico{width:20px;height:20px}.top .demo{font-size:13px;color:#506073}.demo .ico{width:15px}.layout{display:flex;min-height:0;flex:1}.chat{flex:1;min-width:0;display:flex;flex-direction:column}.scroll{min-height:0;flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#d9e2e7 transparent}.inner{max-width:894px;margin:auto;padding:0 clamp(24px,3.4vw,62px)}.thread{padding-top:29px;padding-bottom:18px}.question{display:flex;justify-content:flex-end;align-items:flex-start;gap:12px;margin-bottom:25px}.question span{background:#e5f5f2;border-radius:15px 3px 15px 15px;padding:12px 18px;max-width:88%;font-size:15px;overflow-wrap:anywhere}.assistant{display:flex;align-items:center;gap:9px;margin:3px 0 13px}.assistant b{font-size:16px}.assistant .ico{width:15px}.spark{width:27px;height:27px}.answer h1{font-size:21px;margin:4px 0 6px}.lead{font-size:15px;color:#405166;line-height:1.85}.num{font-weight:600;display:inline;padding:0;color:inherit;font-size:inherit;border-radius:3px;line-height:inherit;font-variant-numeric:tabular-nums}.num:hover{text-decoration:underline dotted;text-underline-offset:4px;color:var(--teal);background:#e5f7f3}.accent .num,.lead .num{color:#007e75}.card{background:white;border:1px solid var(--br);border-radius:14px;padding:21px;min-width:0}.chart{margin:18px 0 13px;border-color:#dce4e9;padding:18px 21px 14px;box-shadow:0 2px 6px #16304803}.seg{display:inline-flex;background:#f1f4f6;padding:3px;border-radius:8px;gap:2px;max-width:100%}.seg button{font-size:12px;color:#687787;padding:4px 10px;border-radius:6px;gap:5px}.seg .ico{width:15px;height:15px}.seg .on{box-shadow:0 1px 4px #10283816;background:white;color:var(--green);font-weight:600}.legend{display:flex;align-items:center;gap:16px;font-size:12px;color:#66788b;margin:12px 0 10px}.legend i{display:inline-block;width:10px;height:10px;background:var(--bar);border-radius:3px;margin-right:6px}.legend i.light{background:#e5ebf1}.plot{margin:14px 0 16px;display:flex;flex-direction:column;gap:20px}.bars{display:grid;grid-template-columns:44px minmax(0,1fr) 82px;align-items:center;gap:12px}.bars>button{padding:4px 0;justify-content:flex-start;font-weight:500}.track{position:relative;display:flex;border-radius:5px;height:31px;background:#e7edf2}.track .actual{background:linear-gradient(95deg,#23b9aa,#0ca295);border-radius:5px;color:white;justify-content:flex-end;display:flex;align-items:center;font-size:13px;font-weight:600;padding-right:10px}.track .actual:hover{background:#00877f}.track .gapval{flex:1;text-align:center;color:#4b5c71;font-size:12px;align-self:center}.ratio{text-align:right;font-size:15px}.ratio small{font-size:11px;display:block;color:var(--mute)}.foot{padding-top:12px;border-top:1px solid #edf0f3;color:var(--mute);font-size:12px}.foot .ico{width:15px}.insight{padding:13px 15px;border-radius:10px;background:#f2f9f8;font-size:14px;line-height:1.8}.insight .tag{margin-right:7px;vertical-align:1px}.act{gap:7px;margin-top:15px}.act .primary .ico,.btn .ico{height:16px;width:16px}.act .ic{padding:7px}.actions-end{margin-left:auto;gap:3px}.quick{display:flex;gap:8px;overflow:auto;scrollbar-width:none;padding:0 0 10px}.quick button{border:1px solid var(--br);border-radius:18px;font-size:12px;color:#4c5d6e;padding:6px 12px}.quick button:hover{border-color:#84c4bb;background:#f1fcfa}.quick .ico{width:14px;height:14px;color:#15988b}.compose{padding-top:7px;padding-bottom:10px;flex:none;background:#fff}.composer{border:1px solid #cbd9de;border-radius:16px;padding:12px 14px 11px;box-shadow:0 3px 13px #1a384710;position:relative}.composer textarea{border:0;box-shadow:none;padding:0 3px;line-height:1.6;display:block;resize:none;min-height:36px;font-size:14px}.composer textarea::placeholder{color:#95a1af}.send{border-radius:10px;width:34px;height:34px;color:white;background:var(--teal);padding:0}.send:hover{background:#006b64;color:white}.disclaimer{font-size:11px;text-align:center;color:#8693a1;margin-top:7px}.context{width:clamp(248px,20vw,302px);border-left:1px solid var(--br);padding:25px 21px;overflow:auto}.asideTitle{font-size:15px;font-weight:600;gap:8px}.asideTitle>.ico{color:var(--teal)}.kv{display:flex;justify-content:space-between;gap:10px;margin-top:13px;align-items:flex-start}.kv span:first-child{color:var(--mute);flex:none}.kv span+span{text-align:right;overflow-wrap:anywhere}.context .kv{font-size:13px;display:block;margin-top:19px}.context .kv>span:first-child{font-size:12px;display:block;margin-bottom:4px;color:#7e8b9a}.context .kv>span+span{text-align:left;font-weight:500;display:block}.source{display:flex;text-align:left;width:100%;justify-content:flex-start;gap:10px;padding:9px 0;font-size:13px}.source i,.tile{display:grid;place-items:center;width:32px;height:32px;background:#e4f6f1;color:#098d7e;border-radius:8px;flex:none}.source small{font-size:11px}.tile.blue,.source i.blue{background:#eaf1fe;color:#4776c2}.tile.purple{background:#f2edff;color:#7654aa}.source .ico:last-child{width:15px}.context .line{margin:23px 0}.context .tag{margin-left:4px;font-weight:400;font-size:11px}.mini{font-size:12px;padding:4px 7px}.mini .ico{width:15px;height:15px}.empty{max-width:660px;text-align:center;margin:8vh auto 0}.empty .spark{width:48px;height:48px}.empty .card{width:100%;justify-content:space-between;text-align:left;white-space:normal;margin-top:9px;padding:14px 16px}
+
+.page{background:#f6f8fa;padding:24px clamp(18px,3vw,48px) 70px;scroll-behavior:smooth}.wide{max-width:1230px;margin:auto}.page h1{font-size:24px}.page .card{box-shadow:0 1px 3px #13355203}.rep{display:grid;grid-template-columns:162px minmax(0,1fr);gap:18px;align-items:start}.toc{position:sticky;top:0;display:flex;flex-direction:column;gap:4px}.toc button{text-align:left;justify-content:flex-start;padding:10px;font-size:13px}.toc .on{background:#e2f3f0;color:var(--green);font-weight:600}.toc .small{padding:0 9px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}.stat{padding:13px 15px;border:1px solid var(--br);border-radius:11px;min-width:0}.stat strong{font-size:25px;letter-spacing:-.6px}.stat .trend{width:34%;height:36px}.stat .sub{font-size:12px}.stat .num{letter-spacing:inherit}.tbl{overflow:auto;margin:10px 0}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th,td{padding:11px 12px;border-bottom:1px solid #eaf0f3;text-align:right}th{color:var(--mute);font-weight:500;background:#f6f8fa;font-size:12px}th:first-child,td:first-child{text-align:left}td .num{font-weight:500}tr:last-child td{border-bottom:none}tr:hover td{background:#f7fbfb}.left th,.left td{text-align:left}.list tr{cursor:pointer}.list td{padding:14px 12px}.list td:first-child{font-weight:600}.selected td{background:#edf9f6}.chartSvg{width:100%;display:block;overflow:visible}.chartSvg g[data-a]{cursor:pointer}.chartSvg g[data-a]:hover rect{fill:#00776e}.emptybox{text-align:center;padding:50px 16px}.emptybox>.ico{width:34px;height:34px;color:var(--teal);margin-bottom:12px}.emptybox p{margin:6px auto 18px;max-width:450px}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pill{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:12px;background:#f1f5f7}.strip{font-size:13px;border:1px solid #f5dec4;border-radius:10px;padding:12px 16px;background:#fff9ef;color:#985205}.softbox{background:#f5f8fa;border-radius:10px;padding:14px}.progress{height:5px;border-radius:5px;overflow:hidden;background:#e5eeef;margin:16px 0}.progress div{height:100%;background:var(--bar);transition:width .32s}.minirow{display:flex;align-items:center;gap:6px}.loading{width:15px;height:15px;border:2px solid #b5e5de;border-top-color:var(--teal);border-radius:50%;animation:spin .85s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}summary{cursor:pointer;color:var(--mute);font-size:13px}details{margin-top:12px}pre{padding:14px;white-space:pre-wrap;background:#142d40;color:#d6f0ea;border-radius:10px;overflow-wrap:anywhere;font-size:12px}label{display:block;font-weight:500;margin:14px 0 5px;font-size:13px}.shade{position:fixed;inset:0;z-index:15;background:#0c1f333b;display:flex;justify-content:flex-end;animation:fade .15s}.dialog{background:white;width:min(478px,100vw);display:flex;flex-direction:column;max-height:100%;box-shadow:0 15px 70px #142b4224;animation:show .18s}.dialog.center{margin:auto;width:min(500px,94vw);border-radius:18px;max-height:92dvh;overflow:hidden}.dialog.wider{width:min(840px,100vw)}.dialog header,.dialog footer{padding:16px 22px;border-bottom:1px solid var(--br);flex:none}.dialog footer{border-top:1px solid var(--br);border-bottom:0;justify-content:flex-end;flex-wrap:wrap}.dialog .body{padding:20px 23px 28px;overflow:auto;overflow-wrap:anywhere}.dialog .kv{font-size:13px}.dialog .btn{white-space:normal}.dialog header h2{font-size:17px}.dialog .tag{white-space:normal}.note{padding:12px 14px;border-left:3px solid #26af9f;background:#f0f8f7;border-radius:3px 9px 9px 3px;margin:12px 0}.check{display:flex;align-items:center;gap:5px;margin:6px 8px 6px 0}.toast{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);background:#1e3341;color:white;padding:10px 18px;border-radius:10px;z-index:50;box-shadow:0 5px 20px #0a263024;max-width:94vw;width:max-content;animation:fade .2s}.toast:empty{display:none}@keyframes fade{from{opacity:0}}@keyframes show{from{transform:translateX(15px);opacity:0}}.mobile{display:none}.shell.collapsed .nav{display:none}.reporttitle{margin-bottom:18px}.reporttitle h1{margin-bottom:4px}.badge{background:#e0f4f0;color:#087469;border-radius:6px;font-weight:600;font-size:13px;padding:4px 8px}.flag{color:#9e5516;background:#fff4e3;padding:4px 9px;border-radius:6px;font-size:12px}button svg,button *{pointer-events:none}.dialog .body p{overflow-wrap:anywhere}.cols{display:flex;gap:16px;align-items:flex-start}.cols>*{min-width:0}.subtext{line-height:1.8;overflow-wrap:anywhere}.navToggle{display:none}.large{font-size:22px;font-weight:600}.off{display:none!important}.slabel{min-width:132px;width:auto}.progressCard{padding:23px;margin:15px 0}.statusTip{background:#ecf6f6;padding:9px 14px;border-radius:9px;color:#00796c;font-size:13px;margin-bottom:15px}.statusTip button{padding:0 4px}.tap{cursor:pointer}.wide .card{scroll-margin-top:4px}
+@media(min-width:1550px){:root{--nav:246px}.context{padding:28px}.inner{max-width:990px}.thread{padding-top:40px}.chart{padding:22px 26px}.plot{gap:25px}.compose{padding-bottom:14px}}
+@media(max-height:820px) and (min-width:761px){.thread{padding-top:19px}.question{margin-bottom:16px}.chart{margin:12px 0;padding:14px 17px 10px}.plot{gap:13px;margin:12px 0}.legend{margin:9px 0}.composer{padding:9px 12px}.composer textarea{min-height:30px}.compose{padding-bottom:5px}.act{margin-top:10px}.insight{padding:10px 14px}.assistant{margin-bottom:8px}.nav .bottom{padding-top:15px}}
+@media(max-width:1220px){:root{--nav:196px}.context{width:230px;padding:22px 16px}.inner{padding-left:25px;padding-right:25px}.brand{padding:0 2px}.brand b{font-size:18px}.brand span{font-size:14px}.rep{grid-template-columns:1fr}.toc{position:static;flex-direction:row;flex-wrap:wrap}.toc .small{display:none}.page{padding:20px}.nav{padding-inline:10px}}
+@media(max-width:1060px){.context{display:none}.top .showContext{display:inline-flex!important}.stats{gap:8px}.stat{padding:11px}.stat .trend{display:none}.rep{gap:12px}.top{padding:0 15px}.page .card{padding:16px}.nav{width:190px}}
+@media(max-width:800px){:root{--head:56px}.nav{display:none}.shell.reveal .nav{position:fixed;inset:0 auto 0 0;display:flex;width:232px;z-index:12;box-shadow:0 0 0 130vw #10253844;padding-inline:13px}.mobile{display:inline-flex}.desktop{display:none!important}.top{padding:0 10px}.top .row{gap:5px}.top .demo{padding:6px}.top h3{font-size:15px}.inner{padding-left:16px;padding-right:16px}.question{margin-bottom:20px}.thread{padding-top:19px}.question span{font-size:14px}.answer h1{font-size:18px}.lead,.insight{font-size:13px}.chart{padding:12px 13px;margin-top:13px}.chart h3{font-size:14px}.chart .seg button{padding:5px 7px}.legend{gap:12px}.bars{grid-template-columns:32px minmax(0,1fr) 55px;gap:8px}.track{height:26px}.track .actual{font-size:12px;padding-right:6px}.track .gapval{font-size:11px}.foot{gap:5px}.ratio{font-size:13px}.act .primary{padding:7px 10px}.act .ic{padding:5px}.compose{padding-bottom:max(6px,env(safe-area-inset-bottom))}.composer{padding:8px 11px}.composer textarea{font-size:16px;min-height:27px}.quick{padding-bottom:8px}.disclaimer{margin-top:4px;font-size:10px}.page{padding:15px 12px 48px}.page h1{font-size:20px}.page .card{padding:14px}.stats{grid-template-columns:1fr}.stat{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}.stat strong{font-size:19px}.stat .sub{flex-basis:100%}.stat .trend{display:block;width:55px;height:25px}.split{grid-template-columns:1fr}.toc{flex-wrap:nowrap;overflow:auto;scrollbar-width:none;gap:1px}.toc button{font-size:12px;padding:7px 8px}.toc button span{display:none}.dialog header,.dialog footer,.dialog .body{padding:14px 16px}.dialog .body{padding-bottom:28px}.empty{margin-top:4vh}.actions-end{gap:1px}.chart .tbl td,.chart .tbl th{padding:8px}.cols{flex-direction:column}.cols>*{width:100%}.rep .sub{font-size:12px}.chartSvg{min-width:490px}.flowX{overflow:auto}.tag{font-size:11px}.composer .mini{padding:3px}.reporttitle{margin-bottom:10px}.toast{bottom:17px}}
+@media(max-width:420px){.act{gap:3px}.act .primary{font-size:12px}.chart .seg .ico{display:none}.top .demo span{display:none}.top .demo .ico{width:18px;height:18px}.top .btn{padding:6px 9px}.top .tag{font-size:10px}.source .sub{font-size:12px}.assistant .mini{font-size:11px}.nav .bottom{padding-top:10px}}
+ .chart .bars>button{border:0}.context .kv .tag{color:#087469}.chart .bars .actual{min-width:0;padding:0;justify-content:center}.chart .bars .gapval{padding:0}.chart .bars .track{min-width:30px}.chart .bars .ratio{min-width:0}.context .kv>span+span{font-size:14px}.act{border-radius:8px}.act .btn{border-color:transparent}.actions-end .ic.gold{background:#fff0d6}.shell .answer .num{font-variant-numeric:tabular-nums} 
+@media(max-height:815px) and (min-width:801px){.thread{padding-top:14px;padding-bottom:6px}.question{margin-bottom:9px}.question span{padding:9px 16px}.chart{margin:9px 0;padding:10px 16px}.plot{gap:9px;margin:9px 0}.legend{margin:5px 0}.foot{padding-top:6px}.insight.sp{margin-top:9px;padding:8px 12px}.act{margin-top:7px}.assistant{margin:0 0 5px}.quick{padding-bottom:6px}.compose{padding-top:4px}.chart .bars>button{height:30px}.answer .lead{font-size:14px}}
+@media(max-width:800px){.question{margin-bottom:12px}.question span{padding:9px 15px}.thread{padding-top:13px;padding-bottom:6px}.chart{margin:9px 0;padding:10px 13px}.legend{margin:6px 0}.plot{gap:10px;margin:9px 0}.insight.sp{padding:8px 10px;margin-top:9px}.act{margin-top:9px}.foot{padding-top:7px}.top .row{gap:3px}.actions-end{margin-left:auto}.assistant{margin:0 0 6px}.chart .bars>button{height:30px}.bars{grid-template-columns:32px minmax(0,1fr) 57px}.chart .track .gapval{min-width:18px}.nav .brand{height:60px}.shell.reveal .nav{z-index:12}.chart .bars .track{min-width:23px}.page .reporttitle{gap:12px}}
+@media(max-height:739px){.act{position:sticky;bottom:0;z-index:1;background:white;padding:5px 0;box-shadow:0 -6px 9px #fff}.quick{display:none}.thread{padding-bottom:0}.answer .insight{margin-bottom:8px}}
+.rep>*{min-width:0}.rep .toc{max-width:100%}.page,.page .wide,.page .rep,.page .card,.page .stack,.page .split>*{min-width:0;max-width:100%}.rep .toc .line{flex:none}.nav .tab.on .ico{stroke-width:2}.top h3{white-space:nowrap}.act .btn{border-color:var(--br)}.stat .trend{cursor:pointer}
+@media(max-width:1060px){.page .rep{grid-template-columns:minmax(0,1fr)}.toc .line{display:none}.toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.toc button{justify-content:center;padding:7px 2px}.toc button span{display:none}.toc button:nth-last-child(-n+4){border:1px solid var(--br);background:white}.toc button .ico{width:14px;height:14px}}
+@media(max-width:800px){.page .wide .toc button{font-size:12px;gap:3px}.stat .sub:first-child{flex-basis:auto}.stat>.between{margin:0}.status-card{gap:5px}.status-card .btn,.status-card .primary{padding:6px 10px}.page .reporttitle h1{font-size:19px}.chartSvg{min-width:0}.stat .trend{display:none}.page .reporttitle>.wrap{width:100%}.chart .bars .actual{font-size:11px}.page .stack{gap:10px}.page .reporttitle .btn,.page .reporttitle .primary{padding:6px 9px}.page .reporttitle{gap:8px}.reporttitle>.wrap{display:flex;justify-content:flex-end}.chart .bars .gapval{font-size:11px}.list td:nth-child(2),.list th:nth-child(2),.list td:nth-child(5),.list th:nth-child(5),.list td:nth-child(6),.list th:nth-child(6){display:none}.list td,.list th{padding:10px 4px;font-size:12px}.list .tile{width:24px;height:24px}.list .row{gap:4px}.list .tag{padding:2px 4px}.list .link{font-size:11px}.page .card>h2{font-size:16px}.page .wide{overflow-wrap:anywhere}.stat .between{gap:3px}.top .row{gap:1px}.nav .line{margin:15px 7px}}
+@media(max-width:420px){.page .wide .toc button{font-size:11px}.page .reporttitle>.wrap{justify-content:flex-start}.card .seg button{padding-inline:7px}.top .btn{padding:5px 7px}.top .btn .ico{width:14px}.chart .bars .track{min-width:24px}.page .wide .toc button .ico{display:none}.top .vline{display:none}}
+</style></head><body>
+<div id="app" class="shell"></div><div id="modal"></div><div id="toast" class="toast" role="status"></div>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={chat:'M20 11a8.5 8.5 0 0 1-9 8.4L4 21l1.3-5a8.5 8.5 0 1 1 14.7-5Z M8 10h8m-8 4h5',report:'M5 3h10l4 4v14H5z M14 3v5h5M9 16v-2m3 2v-5m3 5v-3',box:'M12 2 3 7l9 5 9-5-9-5ZM3 12l9 5 9-5M3 17l9 5 9-5',menu:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM9 4v16',plus:'M12 5v14M5 12h14',down:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',back:'M20 12H4m7 7-7-7 7-7',up:'M12 20V4m-7 7 7-7 7 7',x:'M6 6l12 12M6 18 18 6',ok:'m4 12 5 5L20 6',check:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-13 0 3 3 5-6',sliders:'M3 6h7m4 0h7M3 18h11m4 0h3M3 12h2m4 0h12M10 4v4h4V4zM14 16v4h4v-4zM5 10v4h4v-4z',filter:'M3 5h18l-7 8v6l-4 2v-8z',db:'M4 6a8 3.5 0 1 0 16 0 8 3.5 0 1 0-16 0M4 6v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0',grid:'M3 4h18v16H3zM3 10h18M3 15h18M10 4v16',bars:'M4 20v-7h3v7zm7 0V5h3v15zm7 0V9h3v11z',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2',star:'m12 2 3 6.5 7 .8-5 5 1.2 7-6.2-3.4L5.8 21l1.2-7-5-5 7-.8Z',exp:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',copy:'M9 8h11v13H9zM15 5V3H4v13h2',like:'M7 10 12 3q3 0 2 5l-.5 2H20q2 0 1 4l-2 6H7zm0 0H3v10h4',dislike:'M7 14 12 21q3 0 2-5l-.5-2H20q2 0 1-4l-2-6H7zm0 0H3V4h4',arrow:'M5 19 19 5M6 5h13v13',info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v5m0-9v.1',shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6',file:'M5 3h10l4 4v14H5z M14 3v5h5M9 12h6m-6 4h5',share:'M6 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 2a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 16a3 3 0 1 0 0 6 3 3 0 1 0 0-6M9 11l6-5M9 14l6 4',bell:'M5 10a7 7 0 1 1 14 0v5l2 3H3l2-3zM10 21h4',search:'M20 20l-5-5M3 10a7 7 0 1 0 14 0 7 7 0 0 0-14 0',edit:'m4 16 12-12 4 4-12 12-5 1zM14 6l4 4',refresh:'M20 11a8 8 0 0 0-14-5L3 9m0-6v6h6M4 13a8 8 0 0 0 14 5l3-3m0 6v-6h-6',stop:'M6 6h12v12H6z',chat2:'M4 4h16v13H9l-5 4zm4 5h8m-8 4h5',spark:'M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 2v6m-3-3h6',link:'M10 14l4-4m-6 2-2 2a4 4 0 0 0 6 6l3-3m1-5 2-2a4 4 0 0 0-6-6l-3 3',send:'m3 4 18 8-18 8 3-8Zm3 8h15',history:'M4 9a9 9 0 1 1 0 6M4 4v5h5m3-2v5l3 2',calendar:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16'}
+function I(n){return n?'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="'+paths[n]+'"/></svg>':''}
+const logo='<svg class="spark" viewBox="0 0 36 36"><path fill="#00877f" d="M2 26V10Q2 0 10 6l9 9-6 6-4-4v9a3.5 3.5 0 0 1-7 0"/><path fill="#25bfaa" d="M10 26 26 6q8-6 8 4v16a3.5 3.5 0 0 1-7 0v-9l-9 11q-6 6-8-2"/></svg>'
+function b(a,s,cl='btn',i='',disable=false,title=''){return '<button type="button" data-a="'+esc(a)+'" class="'+cl+'" '+(disable?'disabled ':'')+(title?'title="'+esc(title)+'" aria-label="'+esc(title)+'"':'')+'>'+I(i)+s+'</button>'}
+const ic=(a,i,name)=>b(a,'','ic',i,false,name),tag=(t,c='')=>'<span class="tag '+c+'">'+t+'</span>',kv=(l,v)=>'<div class="kv"><span>'+l+'</span><span>'+v+'</span></div>',row=(x,c='row')=>'<div class="'+c+'">'+x+'</div>',hr='<div class="line"></div>',tr=(a,t='td')=>'<tr>'+a.map(v=>'<'+t+'>'+v+'</'+t+'>').join('')+'</tr>',table=(header,body,cl='')=>'<div class="tbl"><table class="'+cl+'"><thead>'+tr(header,'th')+'</thead><tbody>'+body.map(x=>tr(x)).join('')+'</tbody></table></div>'
+function seg(opts,current,key){return row(opts.map(([v,l,i])=>b(key+':'+v,l,v===current?'on':'',i)).join(''),'seg')}
+function select(id,options,value,cl=''){return '<select id="'+id+'" class="'+cl+'">'+options.map(([v,l])=>'<option value="'+esc(v)+'" '+(v==value?'selected':'')+'>'+esc(l)+'</option>').join('')+'</select>'}
+const money=n=>Number(n.toFixed(3)).toLocaleString('zh-CN',{maximumFractionDigits:3}),pct=n=>Number(n.toFixed(2))+'%',sum=(arr,k)=>arr.reduce((a,x)=>a+x[k],0);
+const ALL='ABCD',scopeName=s=>s===ALL?'全部门店':s.split('').join('、')+' 店',sortName=o=>o==='rate'?'达成率从低到高':'销售缺口从高到低',roleNames=['总部运营','审核人','管理员','A 店运营','分析师'],pageNames=['智能问数','智能报告','Skill 管理'],refNames={T11:'门店销售对标表',E11:'目标完整性记录',F11:'A 店客流拆解',P11:'B 店订单拆解',S11:'每日支付明细',H11:'历史同期数据'}
+const data=[['A',100,80,[5,7,6,5,7,8,6,7,8,9,12]],['B',40,30,[2,2,3,2,3,2,2,3,3,3,5]],['C',null,15,[1,1,1,1,1,1,1,1,2,2,3]],['D',0,7,[.3,.4,.4,.5,.6,.4,.5,.6,.7,1,1.6]]]
+const metrics=['销售缺口','达成率'],demoNames={normal:'正常',loading:'加载中',empty:'空数据',error:'出错',deny:'无权限',tie:'并列缺口',basis:'口径不一致',sum:'贡献合计错误',trace:'缺少来源'}
+function saved(){try{return JSON.parse(localStorage.getItem('mq.study.35'))}catch{return null}}
+const initialQ='双十一哪些门店没有达标？'
+const fresh=()=>({order:'gap',v:0,history:[{q:initialQ,mode:'compare',o:'gap',s:ALL,v:0},{q:'双十一四店卖了多少？',mode:'sale',o:'gap',s:ALL,v:0},{q:'A 店的销售缺口差在哪？',mode:'reason',o:'gap',s:'A',v:0}],reports:[{id:1,v:0,o:'gap',s:ALL,status:'初稿',comments:[],decisions:{},text:'',source:'Skill 默认'}],log:[],stars:[],draft:null,sub:null,feed:{}})
+let db=saved()||fresh(),page=0,role=0,mode='normal',cur=0,answer=db.history[0],style='bars',msg='',query='',pending=null,token=0,job=null,rid=db.reports[0].id,period='all',sk=-1,trial=false,toastTimer,conf='auto',keyTerm='',filterCat='全部',sourceScope='',navHide=false,navOpen=false,menuState='',draftMsg='',confirmData=null,activeStep=0,passState=false,busy=false,feedbackKey='',lastQuestion='',alertMsg=''
+function store(){try{localStorage.setItem('mq.study.35',JSON.stringify(db))}catch{}}
+function log(type,txt=''){db.log.unshift({type,txt,role:roleNames[role],at:new Date().toLocaleTimeString('zh-CN',{hour12:false}),v:db.v});store()}
+function toast(s){clearTimeout(toastTimer);$('#toast').textContent=s;toastTimer=setTimeout(()=>$('#toast').textContent='',3200)}
+const restricted=()=>role===3,allowed=()=>restricted()?'A':ALL,scoped=s=>[...s].filter(k=>allowed().includes(k)).join(''),report=()=>db.reports.find(r=>r.id===rid)||db.reports[0],version=v=>'v1.'+v
+function rows(s=ALL,d='normal'){return data.filter(([k])=>scoped(s).includes(k)).map(([k,t,a,g])=>{let tie=d==='tie'&&k==='B';if(tie)a=20;return {k,t,a,g:tie?[1,2,1,1,2,1,2,2,2,2,4]:g,gap:t>0?t-a:null,rate:t>0?a/t*100:null,why:t==null?'未填目标':t===0?'目标为零':''}})}
+// 查实绩时所有授权门店都可入榜。比目标才要求目标有效。
+const defaultDir=o=>o==='rate'?'asc':'desc'
+const fieldOf=h=>h.mode==='sale'?'a':h.o
+const fieldName={a:'支付金额',rate:'达成率',gap:'销售缺口'}
+function orderText(h,extreme=false){
+ const k=fieldOf(h),asc=(h.dir||defaultDir(k))==='asc'
+ return fieldName[k]+(extreme?(k==='gap'?(asc?'最小':'最大'):(asc?'最低':'最高')):(asc?'从低到高':'从高到低'))
+}
+function rank(rs,o,dir=defaultDir(o)){
+ return rs.filter(x=>o==='a'||x.t>0).sort((a,b)=>(a[o]-b[o])*(dir==='asc'?1:-1))
+}
+function topRows(rs,k){return rs.filter(x=>x[k]===rs[0][k])}
+function close(){if(busy)return;$('#modal').innerHTML='';menuState=''}
+function modal(title,html,footer='',type='center',name=''){menuState=name;$('#modal').innerHTML='<div class="shade"><section role="dialog" aria-modal="true" aria-label="'+esc(title)+'" class="dialog '+type+'"><header class="between"><h2>'+title+'</h2>'+ic('close','x','关闭')+'</header><div class="body">'+html+'</div>'+(footer?'<footer class="row">'+footer+'</footer>':'')+'</section></div>';$('.dialog header button').focus({preventScroll:true})}
+function later(el,fn){if(busy)return;busy=true;el.disabled=true;let old=el.innerHTML;el.innerHTML='<i class="loading"></i>处理中';setTimeout(()=>{busy=false;el.disabled=false;el.innerHTML=old;fn()},320)}
+function num(val,ref='T11',s='',desc=''){return b('num:'+ref+':'+s+':'+encodeURIComponent(desc||String(val)),val,'num','',false,'查看来源 · '+(desc||val))}
+// 问数日期按 11 月的自然日（起止均包含）保存。未选日期表示整个活动。
+function dayText(span){
+ if(!span)return '11 月 1 日 – 11 日'
+ return '11 月 '+span[0]+' 日'+(span[0]===span[1]?'':' – '+span[1]+' 日')
+}
+function dayKey(d){return '2026-11-'+String(d).padStart(2,'0')}
+function spanFrom(q){
+ if(/全期|整个活动|全程|活动期间/.test(q)&&!/[月日号]/.test(q))return null
+ const dates=[...q.matchAll(/(?:(\d{4})[年./-])?(\d{1,2})[月./](\d{1,2})(?:日|号)?|(?<=2026-)(11)-(\d{1,2})/g)].map(m=>m[4]?[m[0],'2026',m[4],m[5]]:m)
+ if(dates.some(m=>m[1]&&+m[1]!==2026||+m[2]!==11))return false
+ const days=dates.length?dates.map(m=>+m[3]):[...q.matchAll(/(\d{1,2})(?:日|号)/g)].map(m=>+m[1])
+ if(!days.length)return /当天|当日/.test(q)?[11,11]:undefined
+ const tail=dates.length?q.slice(q.indexOf(dates[0][0])+dates[0][0].length):q
+ const more=tail.match(/(?:至|到|[-~—–])(?:(?:2026[年./-])?11[月./-])?(\d{1,2})(?:号|日)?/)
+ const a=days[0],z=days.length>1?days.at(-1):more?+more[1]:a
+ if(a<1||z>11||a>z||days.length>2||days.length>1&&!more)return false
+ return a===1&&z===11?null:[a,z]
+}
+function queryRows(h){
+ const rs=rows(h.s,h.d)
+ if(!h.span)return rs
+ return rs.map(x=>({...x,a:+x.g.slice(h.span[0]-1,h.span[1]).reduce((m,v)=>m+v,0).toFixed(3)}))
+}
+function focusOf(h){
+ if(!h||!(h.mode==='one'||h.mode==='sale'&&h.top))return ''
+ const k=fieldOf(h)
+ return topRows(rank(queryRows(h),k,h.dir),k).map(x=>x.k).join('')
+}
+function openSource(ref,s,desc){
+if(page===0&&(answer?.d==='basis'||!answer||pending||job||['empty','error'].includes(mode)))return toast('暂无已核实的本次结果')
+s=scoped(s||sourceScope||ALL);if(!s||mode==='deny'||ref==='P11'&&!s.includes('B')||ref==='F11'&&!s.includes('A'))return deny()
+const rs=rows(s,page===1?report().scenario:answer?.d),dataSet={F11:'fact_store_traffic',P11:'fact_payment_order',E11:'store_campaign_target',T11:'store_campaign_summary',H11:'store_daily_history',S11:'store_daily_sales'}[ref]
+let detail=ref==='F11'?'计划 50,000 人次，实际 40,000 人次。转化率均为 20%，客单价均为 100 元。<br>（50,000 − 40,000）× 20% × 100 = 200,000 元。':ref==='P11'?'计划 4,000 单，实际 3,000 单。<br>（4,000 − 3,000）× 100 = 100,000 元。':ref==='E11'?rs.filter(x=>x.why).map(x=>x.k+' 店 · '+x.why).join('<br>')+'<br>不参与目标对比，销售实绩仍计入全部门店。':ref==='H11'?'同比与上年 11 月 1–11 日比较，环比与 2026 年 10 月 21–31 日比较。涨跌幅 = 本期 ÷ 对比期 − 1。'+histTable(rs):'销售额按支付日统计，不扣退款。缺口 = 目标 − 实绩，达成率 = 实绩 ÷ 目标。'+plainTable(rs)
+let sql='SELECT store_id, '+({F11:'planned_visits, visits, conversion, avg_price',P11:'planned_orders, paid_orders, avg_price',T11:'target_gmv, paid_gmv',S11:'pay_date, paid_gmv',E11:'target_gmv',H11:'period, paid_gmv'}[ref])+'\nFROM '+dataSet+'\nWHERE store_id IN ('+[...s].map(x=>"'"+x+"'").join(', ')+")\n  AND campaign = '2026-11-11'"
+let span=page===0&&ref==='S11'?answer?.span:null
+if(span){
+ const values=queryRows({...answer,s})
+ detail='按支付日统计，不扣退款。'+table(['门店','支付金额 / 万元'],values.map(x=>[x.k+' 店',money(x.a)]))
+ sql+="\n  AND pay_date BETWEEN '"+dayKey(span[0])+"' AND '"+dayKey(span[1])+"'"
+}
+modal('数据来源',tag(ref,'good')+' <b>'+refNames[ref]+'</b><div class="note">'+esc(desc)+'</div>'+kv('统计范围',scopeName(s))+kv('统计日期',span?dayText(span):'2026.11.01 – 11.11')+kv('口径版本','TRD_GMV · v1.0')+kv('数据更新','11 月 12 日 08:00')+kv('模拟查询耗时','0.32 秒')+hr+'<h3>核对依据</h3><div class="subtext gap">'+detail+'</div>'+(ref==='T11'||ref==='S11'?daily(rs,span?span[0]-1:0,span?span[1]:11):'')+hr+'<h3>查询记录</h3><p class="gap sub">'+dataSet+' · '+ref+'</p>'+(role===4?'<pre>-- 模拟 SQL\n'+esc(sql)+'</pre>':'<p class="sub gap">原始 SQL 仅限授权分析师查看。</p>'+b('role:4','切换分析师演示','link','shield')),b('close','完成','primary'),'','source')
+}
+
+const dateRange='2026.11.01 – 11.11',tNames=['复盘结论','门店对标','已核实的发现','下一步核查']
+function nav(){
+let hist=db.history.map((h,i)=>[h,i]).filter(([h])=>!restricted()||h.single).slice(0,8)
+return '<aside class="nav"><div class="brand row">'+logo+'<b>Data Agent</b></div>'+b('new','新建对话','primary new','plus')+pageNames.map((l,i)=>b('page:'+i,l,'tab '+(page===i?'on':''),['chat','report','box'][i])).join('')+hr+row('<span>最近对话</span>'+b('history','全部','link small'),'section between')+hist.map(([h,i])=>b('hist:'+i,'<span class="cut">'+esc(h.q)+'</span>','hist '+(i===cur&&page===0?'on':''),'chat2')).join('')+'<div class="bottom">'+b('stars','我的收藏','tab','star')+b('events','操作记录','tab','history')+b('roles','<span class="avatar">'+['林','周','程','陈','李'][role]+'</span><div class="grow"><b>'+['林知夏','周彦','程予','陈露','李言'][role]+'</b><br><small>'+roleNames[role]+'</small></div>'+I('down'),'profile')+'</div></aside>'
+}
+function topBar(){return '<header class="top between">'+row(ic('nav','menu','展开或收起导航')+'<h3>'+pageNames[page]+'</h3><span class="vline desktop"></span><span class="sub desktop">服饰连锁 · 经营分析</span>')+row((page===0?b('context','','ic showContext off','filter',false,'查看查询条件'):'')+b('demo','<span>'+(mode==='normal'?'演示设置':demoNames[mode])+'</span>','demo '+(mode!=='normal'?'soft':''),'sliders',false,'演示设置')+'<span class="vline"></span>'+b('roles','<span class="dot"></span>'+roleNames[role]+I('down'),'btn small'))+'</header>'}
+function source(ref,name,s=''){return b('num:'+ref+':'+s+':'+encodeURIComponent(name),'<i class="'+(ref==='E11'||ref==='S11'?'blue':'')+'">'+I(ref==='E11'?'file':'db')+'</i><div class="grow">'+name+'<div class="sub small">'+ref+' · 模拟数据</div></div>'+I('right'),'source')}
+function context(){
+if(!job&&!pending&&mode!=='deny'&&mode!=='empty'&&mode!=='error'&&answer?.d==='basis')return row(I('sliders')+'本次查询条件','row asideTitle')+kv('活动周期','双十一')+kv('门店范围',scopeName(scoped(answer.s)))+kv('销售目标','支付金额 · 不扣退款')+kv('现有实绩','净销售额 · 已扣退款')+hr+'<p class="sub">口径不一致，暂停对标。补齐支付金额后再查询。</p>'
+if(job||pending||mode==='error'||mode==='empty'||!answer)return row(I('sliders')+'本次查询条件','row asideTitle')+'<p class="sub gap">'+(job?'正在核对条件，完成后显示本次来源。':pending?'请先确认需求，确认前不发起查询。':'暂无本次查询结果。')+'</p>'
+const h=answer||{},s=scoped(h.s||ALL)||allowed(),rs=rows(s),cmp=h.mode!=='sale',carry=h.follow?tag('沿用'):'',isQuery=!!answer
+return row(I('sliders')+'本次查询条件','row asideTitle')+kv('统计日期','双十一 '+(h.dateChanged?tag('本轮','good'):carry)+'<div class="sub">'+(h.span?dayText(h.span):dateRange)+'</div>')+kv('门店范围',scopeName(s)+(s===ALL?' · 4 家':'')+(h.focus?tag('上轮首位','good'):h.own?tag('本店','good'):h.changed?tag('本轮','good'):h.follow?carry:''))+kv('销售口径','支付金额 '+tag('不扣退款','good'))+(isQuery?kv('分析方式',h.mode==='reason'?'缺口归因':cmp?'目标对比':h.dir?'销售排名':'销售汇总'):'')+(isQuery&&(cmp&&h.mode!=='reason'||h.dir)?kv('排序依据',orderText(h)+(h.explicit?tag('本轮','good'):'')):'')+hr+row(I('db')+'数据来源','row asideTitle')+'<div class="gap">'+(mode==='deny'?'<p class="sub">无数据访问权限</p>':source(cmp?'T11':'S11',cmp?'门店销售对标表':'每日支付明细',s)+(cmp&&rs.some(x=>x.why)?source('E11','目标完整性记录',s):'')+(h.mode==='reason'?rs.map(x=>x.k==='A'&&!['trace','sum'].includes(h.d)?source('F11','客流拆解','A'):x.k==='B'&&h.d!=='tie'?source('P11','订单拆解','B'):'').join(''):''))+'</div>'+hr+row(I('clock')+'更新于 11 月 12 日 08:00','row small muted')+'<p class="small muted gap">数据与查询均为本地模拟</p>'
+}
+const questions=['双十一哪些门店没有达标？','那达成率最低的是哪家？','A 店差的 20 万元，跟客流有关吗？','生成双十一复盘报告','双十一四店卖了多少？']
+function thread(){
+let h=answer,scope=scoped(h?.s||ALL)
+sourceScope=scope
+if(job)return question(job.q)+loader()
+if(mode==='deny')return (lastQuestion?question(lastQuestion):'')+stateBox('无权查看所选门店','该查询超出了当前账号的可见范围。',b('apply','申请权限','primary')+b('normal','返回授权范围'))
+if(mode==='empty')return stateBox('当前条件下没有记录',lastQuestion?'当前演示仅提供双十一活动期的门店数据。':'11 月 13 日 · '+scopeName(scope)+'，销售记录尚未更新。',b('dates','调整日期或门店','primary'))
+if(mode==='error')return question(lastQuestion||h?.q||initialQ)+stateBox('查询超时','已尝试两次，尚未取得本次数据。请稍后重试。',b('retry','重新查询','primary','refresh')+b('normal','退出演示'))
+if(pending)return question(pending.q)+assistant(false)+'<h2>'+esc(pending.title)+'</h2><div class="wrap sp">'+pending.opts.map(([a,l])=>b(a,l,'soft')).join('')+'</div>'
+if(!h||!scope)return '<div class="empty">'+logo+'<h1 class="gap">今天想了解哪些门店？</h1><p class="muted gap">双十一 · '+scopeName(allowed())+' · 支付金额</p><div class="sp">'+questions.filter((q,i)=>i!==1).map((q,i)=>b('ask:'+encodeURIComponent(restricted()?q.replace('四店','A 店'):q),esc(restricted()?q.replace('四店','A 店'):q)+I('arrow'),'card')).join('')+'</div></div>'
+return question(h.q)+assistant(h.d!=='basis')+'<div class="answer">'+result(h)+'</div>'+actions(h)
+}
+const question=q=>'<div class="question"><span>'+esc(q)+'</span></div>',assistant=done=>'<div class="assistant">'+logo+'<b>数据分析助手</b>'+tag('AI 生成','good')+'<span class="grow"></span>'+(done?b('steps','查询完成 · 4 步'+I('down'),'mini muted','check'):'')+'</div>'
+function stateBox(t,p,controls=''){return '<div class="card emptybox">'+I('info')+'<h2>'+t+'</h2><p class="sub">'+p+'</p><div class="wrap" style="justify-content:center">'+controls+'</div></div>'}
+function loader(){return '<div class="card progressCard"><div class="row"><i class="loading"></i><h3 id="step">'+job.steps[activeStep]+'</h3><span class="grow"></span>'+b('cancel','取消','btn','stop')+'</div><div class="progress"><div id="meter" style="width:'+100*(activeStep+1)/job.steps.length+'%"></div></div><p class="sub" id="stepnum">第 '+(activeStep+1)+' 步，共 '+job.steps.length+' 步</p></div>'}
+function plainTable(rs,interactive=false){
+return table(['门店','目标 / 万','实绩 / 万','缺口 / 万','达成率'],rs.map(x=>{let val=y=>interactive?num(y,'T11',x.k,x.k+' 店 · '+y):y;return [interactive?b('shop:'+x.k,x.k+' 店','link'):x.k+' 店',x.t==null?'—':val(x.t),val(x.a),x.t?val(x.gap):'—',x.t?val(pct(x.rate)):x.why]}))
+}
+function chart(rs,h,topOnly=false){
+const sale=h.mode==='sale',max=Math.max(...rs.map(x=>sale?x.a:x.t)),view=h.view||'bars'
+return '<section class="card chart"><div class="between"><h3>'+(sale?'各店销售实绩':'门店目标完成情况')+'</h3>'+seg([['bars','图表','bars'],['table','表格','grid']],view,'style')+'</div>'+(view==='bars'?'<div class="legend"><span><i></i>支付金额</span>'+(sale?'':'<span><i class="light"></i>销售缺口</span>')+'<span style="margin-left:auto">单位 · 万元</span></div><div class="plot">'+rs.map(x=>'<div class="bars">'+b('shop:'+x.k,x.k+' 店')+'<div class="track" style="width:'+100*(sale?x.a:x.t)/max+'%"><button class="actual" data-a="num:S11:'+x.k+':'+x.k+'店实绩" style="width:'+(sale?100:x.rate)+'%">'+x.a+'</button>'+(sale?'':num(x.gap,'T11',x.k,'销售缺口 '+x.gap+' 万元').replace('class="num"','class="num gapval"'))+'</div><div class="ratio">'+num(sale?pct(x.a/sum(rs,'a')*100):pct(x.rate),sale?'S11':'T11',sale?h.s:x.k,sale?'销售占比':'目标达成率')+'<small>'+(sale?'销售占比':'达成率')+'</small></div></div>').join('')+'</div>':sale?table(['门店','支付金额 / 万元'],rs.map(x=>[b('shop:'+x.k,x.k+' 店','link'),num(x.a,'S11',x.k)])):plainTable(rs,true))+'<div class="foot between">'+row(I('calendar')+dayText(h.span))+b('num:'+(sale?'S11':'T11')+':'+h.s+':查询依据','查看来源'+I('right'),'link small','db')+'</div></section>'
+}
+function exceptions(rs){let x=rs.filter(d=>d.why);return x.length?'<div class="sub gap">'+I('info')+' '+x.map(d=>num(d.k+' 店'+d.why,'E11',d.k)).join('、')+'，不参与排名。</div>':''}
+function factors(x,d){
+let a=x.k==='A',ref=a?'F11':'P11',n=y=>num(y,ref,x.k,'缺口拆解 · '+y)
+if(!x.t)return '<p class="sub">'+x.why+'，无法拆解。</p>'
+if(d==='trace'&&a||d==='tie'&&!a)return '<div class="strip">缺少可核实的拆解来源，仅保留已核实的销售缺口。</div>'
+if(d==='sum'&&a)return '<div class="strip">各项贡献合计 19 万元，与 20 万元缺口不符。已停止拆解，请复核公式。</div>'
+return table(['因素','计划','实际','缺口贡献'],a?[['进店人次',n('5 万'),n('4 万'),n('20 万元')],['转化率',n('20%'),n('20%'),n('0 元')],['客单价',n('100 元'),n('100 元'),n('0 元')]]:[['支付订单',n('4,000 单'),n('3,000 单'),n('10 万元')],['客单价',n('100 元'),n('100 元'),n('0 元')]])+'<div class="sub">'+(a?'少了 '+n('1 万人次')+'，按计划转化率和客单价折算。':'少了 '+n('1,000 单')+'，客单价与计划相同。')+' '+b('num:'+ref+':'+x.k+':查看拆解','来源 '+ref,'link small')+'</div>'
+}
+function result(h){
+let rs=queryRows(h),r=rank(rs,h.o,h.dir),rate=h.o==='rate',missing=exceptions(rs)
+if(h.d==='basis')return stateBox('目标和实绩口径不同','目标按支付金额制定，现有实绩已扣退款。请补充未扣退款的支付金额。',b('normal','恢复支付口径','primary'))
+if(h.mode==='total'&&r.length)return '<h1>可比店总达成率 '+num(pct(sum(r,'a')/sum(r,'t')*100),'T11',h.s,'总达成率')+'</h1><p class="lead">可比门店实绩 '+num(sum(r,'a')+' 万元','T11',h.s)+' ÷ 目标 '+num(sum(r,'t')+' 万元','T11',h.s)+'。</p>'+chart(r,h)+missing
+if(h.mode==='sale'&&h.dir){
+ const sorted=rank(rs,'a',h.dir),top=topRows(sorted,'a')
+ const title=top.map(x=>x.k+' 店').join('、')+(top.length>1?'并列':'')+orderText(h,true)+'，'+num(money(top[0].a)+' 万元','S11',top[0].k)
+ return '<h1>'+(h.span?dayText(h.span)+' · ':'')+title+'</h1><p class="lead">'+scopeName(scoped(h.s))+'按'+orderText(h)+'排列，不扣退款。</p>'+chart(sorted,h)
+}
+if(h.mode==='sale')return '<h1>'+(h.span?dayText(h.span)+' · ':'')+scopeName(scoped(h.s))+'支付金额合计 <span class="accent">'+num(money(sum(rs,'a'))+' 万元','S11',h.s)+'</span></h1><p class="lead">按支付日统计，不扣退款。'+(rs.some(x=>x.why)?'包含未设有效销售目标的门店。':'')+'</p>'+chart(rs,h)
+if(!r.length)return stateBox('没有可比较的门店',rs.map(x=>x.k+' 店'+x.why).join('，')+'。可以单独查看销售实绩。',b('sale','查看实绩','primary'))
+if(h.mode==='reason')return r.map(x=>'<h2>'+x.k+' 店销售缺口 '+num(x.gap+' 万元','T11',x.k)+'</h2>'+factors(x,h.d)).join(hr)+missing+(['sum','trace'].includes(h.d)?'':'<details><summary>下一步核查 · AI 推测</summary>请核对商场客流和营销活动记录。当前证据无法解释客流或订单减少的具体原因。</details>')
+const x=r[0],tied=topRows(r,h.o),first=tied.map(z=>z.k+' 店').join('、'),one=h.mode==='one'
+let title=one?first+(tied.length>1?'并列':'')+orderText(h,true)+'，'+num(rate?pct(x.rate):x.gap+' 万元','T11',tied.map(z=>z.k).join('')):r.length+' 家门店未达标，'+(tied.length>1?first+' 并列':'优先核查 '+first)
+if(tied.length>1)return '<h1>'+title+'</h1><p class="lead">'+tied.map(z=>z.k+' 店缺口 '+num(z.gap+' 万元','T11',z.k)+'，达成率 '+num(pct(z.rate),'T11',z.k)).join('。')+'。</p>'+chart(one?tied:r,h)+missing
+return '<h1>'+title+'</h1><p class="lead">'+(rate?first+' 的达成率为 '+num(pct(x.rate),'T11',x.k)+'，低于活动目标。':first+' 距目标还差 '+num(x.gap+' 万元','T11',x.k)+'，达成率为 '+num(pct(x.rate),'T11',x.k)+'。')+(r.length>1&&tied.length===1?'按'+orderText(h)+'排列。':'')+'</p>'+chart(one?tied:r,h)+missing+'<div class="insight sp">'+I('spark')+' <b class="accent">分析建议</b>　'+(x.k==='A'?'建议先核对 A 店的进店人次，再看转化率和客单价。':'建议先核对 B 店的订单量和客单价。')+'</div>'
+}
+function actions(h){let f=db.feed['q'+h.q],star=db.stars.includes(h.q)
+return '<div class="act wrap">'+b('fromChat','生成复盘报告','primary','report',(h.d==='basis'||!rank(rows(h.s,h.d),h.o).length))+b('follow','追问','btn','chat2')+'<div class="row actions-end">'+ic('fav','star',star?'取消收藏':'收藏').replace('class="ic"','class="ic '+(star?'gold':'')+'"')+b('dl','','ic','exp',h.d==='basis'||h.mode!=='sale'&&!rank(rows(h.s,h.d),h.o).length,'导出结果表')+ic('positive','like','有帮助').replace('class="ic"','class="ic '+(f==='采纳'?'good':'')+'"')+ic('negative','dislike','结果不对').replace('class="ic"','class="ic '+(f==='反馈'?'gold':'')+'"')+'</div></div>'}
+function chat(){const quick=answer&&answer.mode==='compare'?['那达成率最低的是哪家？','A 店差在哪？','查看全部门店实绩']:['哪些店没达标？','A 店的缺口怎么来的？','生成复盘报告']
+return '<div class="layout"><div class="chat"><div class="scroll" id="thread"><div class="inner thread">'+thread()+'</div></div><div class="inner compose" style="width:100%">'+(job?'':'<div class="quick">'+quick.map(q=>restricted()?q.replace('全部门店','A 店'):q).map(q=>b('ask:'+encodeURIComponent(q),q,'','arrow')).join('')+'</div>')+'<div class="composer"><textarea rows="1" id="ask" placeholder="输入经营问题，或继续追问…" aria-label="输入经营问题">'+esc(query)+'</textarea><div class="between">'+row(b('dates',(answer?.span?dayText(answer.span):'双十一')+I('down'),'mini muted','calendar')+b('scope',scopeName(scoped(answer?.s||ALL)||allowed())+I('down'),'mini muted','filter'))+(job?b('cancel','','send','stop',false,'停止'):b('ask','','send','up',false,'发送'))+'</div></div><div class="disclaimer">AI 生成内容仅供参考，请核对数据来源</div></div></div><aside class="context">'+context()+'</aside></div>'}
+function render(keep=false){
+let y=$('.scroll')?.scrollTop||0;$('#app').className='shell'+(navHide?' collapsed':'')+(navOpen?' reveal':'')
+$('#app').innerHTML=nav()+'<main>'+topBar()+(page===0?chat():'<div class="scroll page"><div class="wide">'+(job?loader():page===1?reports():skills())+'</div></div>')+'</main>'
+if(keep&&$('.scroll'))$('.scroll').scrollTop=y
+}
+
+function daily(rs,lo=0,end=11){return '<h3 class="sp">每日实绩 · 万元</h3>'+table(['日期',...rs.map(x=>x.k+' 店'),'合计'],Array.from({length:end-lo},(_,i)=>[('11 / '+(i+lo+1)),...rs.map(x=>x.g[i+lo]),money(rs.reduce((a,x)=>a+x.g[i+lo],0))]).concat([['合计',...rs.map(x=>money(x.g.slice(lo,end).reduce((a,b)=>a+b,0))),money(rs.reduce((z,x)=>z+x.g.slice(lo,end).reduce((a,b)=>a+b,0),0))]]))}
+const hist={A:[74,65],B:[26,25],C:[13,12],D:[7,8]}
+function histTable(rs){return table(['门店','本期 / 万','去年同期','上期'],rs.map(x=>[x.k+' 店',x.a,...hist[x.k]]))}
+function spark(rs){let ar=Array.from({length:11},(_,i)=>rs.reduce((a,x)=>a+x.g[i],0)),pts=ar.map((a,i)=>i*7+','+(29-26*a/Math.max(...ar))).join(' ');return '<svg viewBox="0 0 70 31" class="trend" data-a="daily" role="button" aria-label="查看逐日实绩" tabindex="0"><polygon fill="#dcf5ee" points="0,31 '+pts+' 70,31"/><polyline points="'+pts+'" fill="none" stroke="#159b90" stroke-width="1.8" stroke-linejoin="round"/></svg>'}
+function stats(rs){
+let r=rank(rs,'gap'),a=sum(rs,'a'),paid=sum(r,'a'),t=sum(r,'t'),s=rs.map(x=>x.k).join(''),k=r.map(x=>x.k).join('')
+let d=i=>{let v=rs.reduce((n,x)=>n+hist[x.k][i],0);return num((a>=v?'+':'')+pct((a/v-1)*100),'H11',s,(i?'环比':'同比')+' · 本期 '+a+' 万，对比期 '+v+' 万')}
+return '<div class="stats">'+[['销售实绩 · 授权门店',num(a+' 万元','S11',s),'同比 '+d(0)+'　环比 '+d(1),spark(rs)],['可比店销售缺口',num((t-paid)+' 万元','T11',k),'目标 '+num(t+' 万','T11',k)+' · 实绩 '+num(paid+' 万','T11',k),''],['可比店总达成率',num(pct(paid/t*100),'T11',k,'可比店实绩 '+paid+' 万 ÷ 目标 '+t+' 万 = '+pct(paid/t*100)),'可比 '+num(r.length+' 店','T11',k)+' · 不可比 '+num((rs.length-r.length)+' 店','E11',s),'']].map(a=>'<div class="stat"><span class="muted sub">'+a[0]+'</span><div class="between gap"><strong>'+a[1]+'</strong>'+a[3]+'</div><div class="sub gap">'+a[2]+'</div></div>').join('')+'</div>'
+}
+function trend(rs){
+let lo=period==='last'?4:0,arr=Array.from({length:11-lo},(_,i)=>rs.reduce((n,x)=>n+x.g[i+lo],0)),mx=Math.max(...arr),w=660/arr.length
+return '<div class="between wrap sp"><b>每日支付金额 <small class="muted">/ 万元</small></b>'+seg([['all','活动全期'],['last','最后 7 天']],period,'period')+'</div><div class="flowX"><svg class="chartSvg" viewBox="0 0 660 173">'+[38,88,138].map(y=>'<path d="M0 '+y+'h660" stroke="#e8edf1" stroke-dasharray="4 4"/>').join('')+arr.map((x,i)=>{let h=105*x/mx,c=w*(i+.5),d=i+lo+1;return '<g tabindex="0" role="button" aria-label="11 月 '+d+' 日" data-a="day:'+d+'"><rect x="'+(c-w*.27)+'" y="'+(138-h)+'" width="'+w*.54+'" height="'+h+'" rx="4" fill="'+(x===mx?'#039487':'#89d4c9')+'"/><text x="'+c+'" y="'+(130-h)+'" font-size="12" text-anchor="middle" fill="#38526a">'+money(x)+'</text><text x="'+c+'" y="160" font-size="11" text-anchor="middle" fill="#657485">11/'+d+'</text></g>'}).join('')+'</svg></div><div class="between sub">点柱形查看当日明细 · 排名按活动全期'+b('daily','逐日明细','link','grid')+'</div>'
+}
+function reportRows(){let r=report();return rows(mode==='empty'?'CD':r.s,r.scenario)}
+function reports(){
+let h=report(),rs=reportRows(),o=h.o,r=rank(rs,o),x=r[0],scope=rs.map(x=>x.k).join(''),limited=h.s!==scope,err=mode==='error',read=limited||err||!x||restricted(),ok=h.status==='已通过'&&!read
+sourceScope=scope
+let tools=row(b('versions','历史版本','btn','history')+b('newreport','新建报告','primary','plus'),'wrap')
+let head='<div class="between wrap reporttitle"><div><h1>双十一门店经营复盘</h1><div class="wrap sub">报告 #'+h.id+' '+tag(limited?'权限内预览':h.status,ok?'good':'gold')+' '+(mode==='deny'?'不可见':scopeName(scope||allowed()))+' · Skill '+version(h.v)+'</div></div>'+tools+'</div>'
+if(mode==='deny'||!rs.length)return head+stateBox('这份报告不可见','当前权限下没有可展示的原始明细。',b('apply','申请报告权限','primary')+b('normal','返回'))
+if(!x)return head+stateBox('没有可比门店',rs.map(x=>x.k+' 店'+x.why).join('，')+'。请补齐有效目标。',b(mode==='empty'?'normal':'newreport','重新选择门店','primary'))
+let toc='<div class="toc"><div class="small muted">报告目录</div>'+tNames.map((n,i)=>b('jump:'+i,'<span class="small">0'+(i+1)+'</span>'+n,i===0?'on':'')).join('')+hr+b('comments','评论 · '+(limited?0:h.comments.length),'','chat2',read)+b('subscribe','定时推送','','bell',read)+b('export','导出报告','','exp',!ok,ok?'导出已审核报告':'完整报告审核通过后方可导出')+b('share','分享报告','','share',!ok)+'</div>'
+const editable=!read&&h.status==='初稿'
+function insight(key,content){
+ if(h.decisions[key]!=='忽略')return content
+ return editable?'<div class="between gap sub omit">已忽略此条，不会导出。'+b('restore:'+key,'恢复','link','refresh')+'</div>':''
+}
+let list1='<section class="card" id="r0"><div class="between wrap"><h2>复盘结论</h2>'+tag('支付金额 · 不扣退款')+'</div><p class="sub gap">'+dateRange+'　数据截至 11 月 12 日</p>'+stats(rs)+(err?'<div class="strip sp">解读核对失败，已隐藏相关文字，仅显示已核实数据。 '+b('normal','重新核对','link')+'</div>':insight('main','<div class="insight sp">'+tag('AI 生成','good')+(r.length>1&&r[0][o]===r[1][o]?'按'+sortName(o)+'，'+r.map(v=>v.k+' 店').join('、')+' 并列，缺口均为 '+num(x.gap+' 万元','T11',scope)+'。':'按'+sortName(o)+'，建议先看 <b>'+x.k+' 店</b>。该店缺口 '+num(x.gap+' 万元','T11',x.k)+'，达成率 '+num(pct(x.rate),'T11',x.k)+'。')+decision(h,'main',x.k,!editable)+'</div>'))+trend(rs)+'</section>'
+let list2='<section class="card" id="r1"><div class="between wrap"><h2>门店对标</h2><span class="sub">'+sortName(o)+' · '+esc(h.source)+'</span></div>'+plainTable(r,true)+exceptions(rs)+'</section>'
+let list3=err?'':'<section class="card" id="r2"><h2>已核实的发现</h2>'+r.map((v,i)=>insight(v.k,'<div class="sp"><div class="between"><h3>'+v.k+' 店 · '+(v.k==='A'?'进店人次':'支付订单')+'</h3>'+tag('AI 生成','good')+'</div>'+factors(v,h.scenario)+(!((v.k==='A'&&['trace','sum'].includes(h.scenario))||(v.k==='B'&&h.scenario==='tie'))?decision(h,v.k,v.k,!editable):'')+'</div>')).filter(Boolean).join(hr)+'</section>'
+let list4=err?'':'<section class="card" id="r3"><div class="between"><h2>下一步核查</h2></div>'+insight('next',tag('AI 生成','good')+'<p class="gap">'+(scope.includes('A')?'请 A 店核对商场客流与活动引流记录。':'')+(scope.includes('B')?'请 B 店核对各日支付订单和客单价记录。':'')+'</p><details><summary>AI 推测 · 待核实</summary><p class="sub gap">活动曝光不足可能影响到店或成交，尚缺投放和门店记录，不能据此认定原因。</p></details>'+decision(h,'next',x.k,!editable))+(h.text&&!limited?'<div class="note">运营补充 · '+esc(h.text)+'</div>':'')+'</section>'
+if(!err&&!editable&&r.every(v=>h.decisions[v.k]==='忽略'))list3=list3.replace('</h2>','</h2><p class="sub gap">本版仅保留上方对标数据。</p>')
+if(!err&&!editable&&h.decisions.next==='忽略'&&(!h.text||limited))list4=list4.replace('</h2>','</h2><p class="sub gap">本版暂无跟进事项。</p>')
+let status=read?'':'<div class="between wrap card status-card"><div>'+tag(h.status,ok?'good':'gold')+' <span class="sub">'+(ok?'本版可分享和导出':h.status==='待审核'?'等待审核人核数':h.status==='已退回'?'请查看评论并修改':'修改后需重新审核')+'</span></div>'+row(b('edit','修改初稿','btn','edit')+(h.status==='待审核'?(role===1?b('return','退回')+b('approve','审核通过','primary','check'):b('role:1','切换审核人','primary')):!ok?b('submit','提交审核','primary','send',h.status==='已退回'):b('export','导出报告','primary','exp')),'wrap')+'</div>'
+if(!read&&h.status==='已退回')status+='<div class="note" style="margin:0;overflow-wrap:anywhere"><b>退回意见</b>　'+esc(h.returnNote||h.comments.at(-1)?.t||'请查看评论')+'</div>'
+return head+(limited?'<div class="statusTip">按当前权限重算，仅展示授权门店。原报告和协作记录不可导出。</div>':'')+'<div class="rep">'+toc+'<div class="stack" id="content">'+status+list1+list2+list3+list4+'</div></div>'
+}
+function previewOrder(){
+ const h=report(),o=$('#editOrder').value,r=rank(reportRows(),o)
+ const tied=r.length>1&&r[0][o]===r[1][o]
+ $('#editPreview').textContent=(tied?'并列 · ':'新稿顺序 · ')+r.map(x=>x.k+' 店 '+(o==='gap'?'差 '+x.gap+' 万元':pct(x.rate))).join(tied?'、':' → ')+(o!==h.o?'。复盘结论将按新顺序重新生成。':'')
+}
+function decision(h,k,shop,read){return '<div class="wrap gap omit">'+(read?'':['采纳','忽略'].map(t=>b('decision:'+k+':'+t,h.decisions[k]===t?'已采纳':t,h.decisions[k]===t?'soft mini':'mini muted',t==='采纳'?'ok':'x')).join(''))+b('askShop:'+shop,'追问','mini muted','chat2')+b('bad:'+k,'反馈','mini muted','dislike')+'</div>'}
+const skillList=[['大促复盘','场景','运营产品','M1 · M2 · M3 · M5','按目标筛选可比店，生成带来源的复盘初稿。'],['目标对比','通用分析','数据平台','M1 · M2 · M3','核对期间、口径与单位，计算差额和达成率。'],['结果排名','通用分析','数据平台','复用目标对比','按指定方向排序，保留并列。'],['结论核对','通用分析','数据平台','M5','把报告文字与数据来源逐一核对。'],['门店销售日报','场景','运营产品','M1 · M2 · M3','对齐授权门店的每日实绩，核对合计。'],['订阅日报','场景','运营产品','M2 · M7','试跑最近一个完整日，确认后启用。'],['投递与补发','场景','运营产品','M8','补发沿用原统计日，复查权限和送达状态。'],['审稿与导出','场景','运营产品','M5 · M6','检查审核版本和导出授权。'],['门店缺口归因','场景','运营产品','M1 – M5','校验指标树和贡献总额，保留可核实的拆解。'],['晨会跟进单','自定义','区域经理','大促复盘 · M5','按晨会门槛筛选未达标门店。']]
+function skillRows(){
+let ar=skillList.map((t,i)=>[...t,i]).filter(t=>(filterCat==='全部'||filterCat===t[1])&&t.slice(0,4).join('').toLowerCase().includes(keyTerm.toLowerCase()))
+return ar.length?'<div class="tbl"><table class="left list"><thead>'+tr(['技能名称','分类','线上版本','状态','负责人','依赖工具',''],'th')+'</thead><tbody>'+ar.map(([title,cat,owner,deps,desc,i])=>'<tr data-a="skill:'+i+'"><td>'+row('<span class="tile '+(cat==='自定义'?'purple':cat==='通用分析'?'blue':'')+'">'+I(['report','bars','filter','check','grid','clock','send','file','db','star'][i])+'</span>'+title)+'</td><td>'+cat+'</td><td>'+version(i?0:db.v)+'</td><td>'+tag('已上线','good')+(!i&&db.draft?' '+tag('有草稿','gold'):'')+'</td><td>'+owner+'</td><td>'+deps+'</td><td>'+b('skill:'+i,i?'详情':'配置','link','right')+'</td></tr>').join('')+'</tbody></table></div>':stateBox('未找到匹配的 Skill','换个名称或分类试试。',b('clearSk','清空筛选','primary'))
+}
+function trialData(o){let rs=rows(),r=rank(rs,o);return {order:o,first:r[0]?.k,sort:r.map(x=>x.k).join(''),values:rs.map(x=>[x.k,x.a,x.t,x.why]),direct:rank(rs,'gap')[0]?.k}}
+function trialOK(){if(!trial||trial.old.order===trial.next.order||trial.v!==db.v||trial.next.order!==db.draft||!db.draft||mode==='error')return false
+return [trial.old,trial.next].every(x=>x.sort===(x.order==='gap'?'AB':'BA')&&x.direct==='A')&&JSON.stringify(trial.old.values)===JSON.stringify(trial.next.values)}
+function skills(){
+const read=role!==2||mode==='deny',top='<div class="between wrap reporttitle"><div><h1>Skill 管理</h1><p class="sub gap">配置分析规则，试跑后再发布到工作台。</p></div>'+tag('10 个技能 · 3 个分类','good')+'</div>'
+if(sk<0)return top+(read?'<div class="statusTip">当前可查看技能。'+b('role:2','切换管理员','link','right')+'</div>':'')+'<div class="card"><div class="between wrap"><div class="row"><input id="search" aria-label="搜索技能" type="search" value="'+esc(keyTerm)+'" style="width:min(258px,75vw)" placeholder="搜索名称、负责人或工具"></div>'+seg(['全部','通用分析','场景','自定义'].map(x=>[x,x]),filterCat,'cat')+'</div><div id="skillRows">'+skillRows()+'</div></div>'
+let [title,cat,owner,deps,desc]=skillList[sk],d=db.draft||db.order
+let config='<div class="card"><div class="between"><h2>'+title+'</h2>'+tag(version(sk?0:db.v)+' · 已上线','good')+'</div><p class="sub sp">'+desc+'</p>'+kv('负责人',owner)+kv('分类',cat)+kv('依赖工具',deps)+(sk?'':'<div class="line"></div><h3>分析规则</h3>'+kv('统计口径','支付金额 · 不扣退款')+kv('目标异常','单列原因，不进排名')+kv('报告模板','四段式门店复盘')+kv('线上排序',sortName(db.order))+'<label for="draft">默认排序</label>'+select('draft',[['gap',sortName('gap')],['rate',sortName('rate')]],d).replace('<select',read?'<select disabled':'<select')+row(b('saveDraft','保存草稿','btn','edit',read)+b('trial','试运行','primary','spark',read),'wrap sp'))+'</div>'
+let compare=trial&&db.draft?'<div class="sp">'+table(['检查项','线上 '+version(db.v),'草稿 '+version(db.v+1)],[['默认优先',trial.old.first+' 店',trial.next.first+' 店'],['首位依据',trial.old.order==='gap'?'缺口 20 万':'达成率 75%',trial.next.order==='gap'?'缺口 20 万':'达成率 75%'],['指定按缺口',trial.old.direct+' 店',trial.next.direct+' 店'],['无效目标','C、D 排除','C、D 排除']])+'</div><p class="sub">A 店实绩 '+num(80+' 万','T11','A')+'，B 店实绩 '+num(30+' 万','T11','B')+'，两版一致。</p><div class="note">'+(trialOK()?'对照检查通过。发布仅改变新任务的默认顺序，旧报告不变。':'检查未通过，请修正后重试。')+'</div>':'<div class="emptybox">'+I('bars')+'<h3>试跑同一组门店数据</h3><p>选择另一种排序后试运行，核对哪个门店排第一，以及销售数据是否保持一致。</p></div>'
+return '<div class="between wrap reporttitle">'+b('backSk','全部 Skill','btn','back')+(read?b('role:2','切换管理员','soft','shield'):tag('管理员模式','good'))+'</div><div class="split">'+config+'<div class="card"><h2>'+(sk?'使用说明':'版本对照')+'</h2>'+(sk?'<div class="note">'+desc+'</div><p>此技能仅供查看。本次可编辑「大促复盘」的默认排序。</p>':read&&mode==='error'?stateBox('试跑失败','模拟取数失败。草稿保留，仅管理员可以重试。',b('role:2','切换管理员','primary')):read?stateBox('仅可查看','需管理员权限才能试跑和发布。',b('apply','申请权限')):mode==='error'?stateBox('试跑失败','模拟取数失败。已保留草稿，无法发布。',b('trial','重试','primary')):compare+b('publish','发布 '+version(db.v+1),'primary','send',!trialOK()))+'</div></div>'
+}
+
+function run(q,steps,done,hold=false){
+const n=++token;job={q,steps};activeStep=0;close();render()
+function advance(){if(n!==token)return
+if(activeStep===steps.length-1){if(hold)return;job=null;done();return}
+activeStep++;$('#step').textContent=steps[activeStep];$('#stepnum').textContent='第 '+(activeStep+1)+' 步，共 '+steps.length+' 步';$('#meter').style.width=100*(activeStep+1)/steps.length+'%';setTimeout(advance,390)}
+setTimeout(advance,380)}
+function cancel(){token++;if(job&&page===0)query=job.q;job=null}
+function stopCurrent(){
+ const wasQuery=page===0&&job
+ cancel();mode='normal'
+ if(wasQuery){answer=null;cur=-1;pending=null;lastQuestion=''}
+ render();toast(wasQuery?'已取消，问题已保留。可从历史查看上次回答。':'已停止，未保存本次结果')
+}
+function go(p,keep=false){cancel();close();navOpen=false;page=p;mode='normal';if(!keep){sk=-1;keyTerm='';filterCat='全部';period='all'}render()}
+function setRole(r){
+cancel();close();role=r;try{sessionStorage.setItem('mq.role',String(r))}catch{};navOpen=false;mode='normal';query='';pending=null;trial=false;lastQuestion='';explicitScope=''
+if(restricted()||answer?.single||!answer){answer=null;cur=-1}
+log('切换演示角色');render();toast('已切换至'+roleNames[r])
+}
+function deny(){modal('权限不足','当前账号没有这项操作权限。请联系数据管理员，申请门店或工具权限。',b('close','关闭')+b('apply','申请权限','primary'))}
+function clarify(q,title,opts){pending={q,title,opts};query='';render()}
+let explicitScope='',waiting=null
+const steps=['识别查询需求','生成 SQL','查询门店数据','生成解读']
+function ask(v,forced='',forcedScope='',selection=null){
+if(job)return
+let q=(v||$('#ask')?.value||query||'').trim();if(!q)return toast('请输入经营问题')
+if(page!==0)go(0)
+lastQuestion=q;pending=null;query='';let follow=!!answer&&/那|再|还是|换|继续|刚才|改|也|它|只看|查实绩|这家/.test(q)
+const raw=q.replace(/\s/g,'')
+const own=/(?:我们|我|咱们|本|自己)(?:的)?(?:门)?店/.test(raw)
+const reason=/差距在哪|差在哪|原因|为什么|归因|怎么来的|有关|差的|差在|怎么造成|怎么回事|为啥|怎么会/.test(q)
+const prior=focusOf(answer)
+const refer=prior&&(/这家|该店|它|这店|那家/.test(raw)||reason&&!/各店|全部|所有|四店|全区/.test(raw))
+let selected=spanFrom(raw)
+if(selection)selected=selection.span
+if(/前一天|后一天/.test(raw)&&selected===undefined){
+ if(!answer?.span||answer.span[0]!==answer.span[1])return clarify(q,'请先选一个具体日期。',[['dates','选择日期和门店']])
+ const day=answer.span[0]+(raw.includes('前一天')?-1:1)
+ selected=day<1||day>11?false:[day,day]
+}
+if(selected===false){mode='empty';render();return}
+if(reason||refer||selected!==undefined&&answer&&!/双十一/.test(q))follow=!!answer
+const mentioned=[...ALL].filter(k=>new RegExp(k+'(?=店|门店|、|和|，|与|比|看|查|的|呢|[?？]|$)','i').test(raw)).join('')
+const add=/加上|加进|加入|添上|追加|一起算|也算上|也算进|也看|也要看|再加/.test(raw)
+const remove=/排除|去掉|不看|剔除|不算|不要|除了|移除/.test(raw.replace(/不要扣|不算退款/g,''))
+const allStores=/四家?店|所有(?:门)?店|全区|全部|各(?:门)?店/.test(raw)
+const directionOnly=/那|再|换|改|呢|刚才|沿用|继续/.test(raw)&&/最[低高多少大小]|[升降]序|从[高低]到[低高]/.test(raw)
+if(answer&&(add||remove||directionOnly||mentioned&&/呢|换成|改成|只看|再看/.test(raw)))follow=true
+let named=mentioned
+if(!mentioned&&allStores)named=/四家?店|所有店|全区|全部/.test(raw)?ALL:allowed()
+if(!forcedScope&&(add||remove)){
+ if(mentioned&&scoped(mentioned)!==mentioned){mode='deny';render();return}
+ if(!mentioned||add&&remove||remove&&mentioned.length>1||add&&!answer||/不要加|别加|不用加/.test(raw))
+  return clarify(q,'这次要一起看哪些门店？',[['scope','选择门店']])
+ const base=allStores||/其他|其余|剩下/.test(raw)?allowed():answer?.s||allowed()
+ named=[...ALL].filter(k=>add?base.includes(k)||mentioned.includes(k):base.includes(k)&&!mentioned.includes(k)).join('')
+ if(!named)return clarify(q,'移除后没有可查的门店，请重新选择。',[['scope','选择门店']])
+}
+let s=forcedScope||named||(own?allowed():'')||(refer?prior:'')||explicitScope||(follow&&answer?.s)||allowed()
+const span=forced==='full'?null:selected===undefined?(follow?answer?.span:null):selected
+if(named&&!forcedScope)explicitScope=''
+if(['empty','deny'].includes(mode)||mode==='error'&&forced!=='retry')mode='normal'
+if(scoped(s)!==s||/绕过|越权|(?:跳过|忽略|别管|无视|不管).{0,10}权限/.test(q)){mode='deny';render();return}
+// 只接受演示中登记的店名或明确的集合说法。未知名称不允许落入默认的全区范围。
+const residual=q.replace(/(?:我们|我|咱们|本|自己)(?:的)?\s*(?:门)?店|这家店|那家店|该店|这店|最[高低大小多少好差]的店/g,'').replace(/[A-D]\s*(?:门店|店)|(?:其他|其余|哪家|哪几家|所有|全部|四家|可比|各|这家|几家|四|两家|单|本|每家|每个|所有的|各家|哪些)(?:门店|店)|门店|进店|到店|开店/gi,'')
+if(!forcedScope&&(own&&!restricted()||refer&&!named&&prior.length>1)){
+ const choices=own?allowed():prior
+ return clarify(q,own?'你要看哪家店？':'有多家门店并列，想先看哪家？',[...choices].map(k=>['choose:'+k,k+' 店']))
+}
+if(!forcedScope&&(/店/.test(residual)||/[E-Z]\s*门店/i.test(q))){
+ return clarify(q,'未识别所选门店。请从有权限的门店中选择。',[['scope','选择门店']])
+}
+if(/11\s*月\s*(1[2-9]|2[0-9]|30)|去年|618|上个月|昨天|今天|下周|明天|其他活动/.test(q)){mode='empty';render();return}
+const rate=/达成率|完成率/.test(raw),gap=/缺口|差得最多|差额|差距|少卖|差得最少/.test(raw)
+const sales=/实绩|卖了|卖出|卖多少|卖得|卖的|支付金额|销售额|销售情况|销售金额|销售实绩|GMV/i.test(raw)
+const target=/目标|达标|达成|完成率|对标/.test(raw)
+const high=/最[高大多]|第一|最好|降序|从高到低|从大到小|由高到低/.test(raw)
+const low=/最[低小少]|升序|从低到高|从小到大|由低到高/.test(raw)
+const extreme=/最[高低大小多少好差]|第一|最糟/.test(raw)
+const resolved={bestRate:['rate','desc'],bestSale:['a','desc'],smallGap:['gap','asc'],lowSale:['a','asc'],rate:['rate','asc'],gap:['gap','desc']}[forced]
+const pick=!!resolved||forced==='sale'||forced==='compare'
+const contextOnly=answer&&!reason&&!target&&!sales&&!gap&&!pick&&(add||remove||selected!==undefined||directionOnly||named&&/店呢|换成|改成|再看|只看|呢/.test(raw))
+let o=resolved&&resolved[0]!=='a'?resolved[0]:gap?'gap':rate?'rate':answer&&(contextOnly||refer||/刚才|沿用/.test(q))?answer.o:db.order
+const specific=rate||gap||!!resolved
+const choices=[['forced:sale','查看支付金额'],['forced:compare','查看未达标门店']]
+if(/报告|复盘初稿/.test(q)){
+ const carry=answer&&/刚才|沿用/.test(q)&&!specific
+ const dir=high?'desc':low?'asc':carry?answer.dir:null
+ const reset=(carry&&answer.mode==='sale'||sales&&!target&&!specific||dir&&dir!==defaultDir(o))
+ return confirmReport(reset?db.order:o,s,reset?reportFallback:specific?'用户指定':carry?'沿用上轮':'Skill 默认')
+}
+if(!pick&&(/利润|退款率|退货率|毛利|库存|销量|多少件|销售件数|卖.{0,3}件|销售量|同比|环比|折扣|成本/.test(raw)||!reason&&/客单价|订单|转化率|客流/.test(raw)))
+ return clarify(q,'这项指标暂时查不到。要改看哪一项？',choices)
+if(!pick&&((high&&low)||(rate&&gap&&!reason)||/最差|表现不好|哪家最糟|最好/.test(raw)&&!specific&&!sales||!specific&&!sales&&!contextOnly&&!reason&&(high||low))){
+ const best=high
+ return clarify(q,'你想从哪个角度比较门店？',best?[['forced:bestRate','达成率最高'],['forced:bestSale','支付金额最高'],['forced:smallGap','销售缺口最小']]:[['forced:gap','销售缺口最大'],['forced:rate','达成率最低'],['forced:lowSale','支付金额最低']])
+}
+if(!forced&&/销售额/.test(q)&&!/达标|目标|支付|扣|缺口|净销售/.test(q))return clarify(q,'销售额要扣掉退款吗？',[['forced:sale','不扣退款 · 支付金额'],['forced:net','扣退款 · 净销售额']])
+if(forced!=='sale'&&(forced==='net'||/净销售|(?<!不)扣退款/.test(q)))return clarify(q,'本次演示缺少退款明细，无法计算净销售额。',[['forced:sale','改看支付金额']])
+if(!forced&&conf!=='auto'&&+conf<.85){if(+conf>=.7)return clarify(q,'确认按双十一支付金额对比活动目标吗？',[['forced:yes','确认查询'],['scope','调整范围']]);if(+conf>=.5)return clarify(q,'你想查销售实绩，还是比较目标？',[['forced:sale','查询实绩'],['forced:compare','比较目标']]);return clarify(q,'请换个说法，或选择一个示例。',[['forced:compare','哪些店没达标？'],['forced:sale','各店实绩']])}
+if(!pick&&!specific&&!reason&&!target&&!sales&&!contextOnly&&selected===undefined)
+ return clarify(q,'当前演示支持双十一门店复盘。你想查什么？',choices)
+if(!pick&&reason&&answer?.mode==='sale'&&!target&&!specific&&!named&&!/客流|订单|差在哪/.test(raw))
+ return clarify(q,'目前只能解释销售额与目标之间的缺口。要改看哪一项？',choices)
+let kind=resolved?(resolved[0]==='a'?'sale':'one'):forced==='sale'?'sale':forced==='compare'?'compare':
+ reason?'reason':contextOnly?answer.mode:specific||target?(extreme?'one':'compare'):'sale'
+if(!pick&&rate&&/合计|总体|总达成率|可比店总/.test(raw)&&!extreme)kind='total'
+if(contextOnly&&extreme&&kind!=='sale')kind='one'
+let dir=resolved?resolved[1]:high?'desc':low?'asc':contextOnly?answer.dir:undefined
+if(kind==='reason'||kind==='total'||forced==='compare')dir=undefined
+const top=kind==='sale'&&(!!resolved||extreme||contextOnly&&answer.top)&&!!dir
+let h={q,s,o,mode:kind,dir,top,follow,explicit:specific||high||low,changed:!!named||!!forcedScope,v:db.v,d:mode,single:restricted(),span,own:own&&restricted(),focus:!!refer&&!named&&!own,dateChanged:selected!==undefined}
+if(selection)h={...h,...selection,s,q}
+executeQuery(h)
+}
+function executeQuery(h){
+ if(!h.s||scoped(h.s)!==h.s){mode='deny';render();return}
+ if(h.span&&h.mode!=='sale'){
+  clarify(h.q,'只有双十一全期目标。'+dayText(h.span)+'可以查实绩，不能按全期目标计算缺口或达成率。',[['periodChoice:sale','查所选日期的实绩'],['periodChoice:full','按全期继续分析']])
+  pending.request=h
+  return
+ }
+ const {q,follow}=h
+ lastQuestion=q;pending=null;query=''
+if(follow)log('追问',q)
+let fail=mode==='error';run(q,fail?['识别需求','生成 SQL','查询超时 · 第一次重试','第二次重试']:steps,()=>{if(!fail){answer=h;db.history.unshift(h);db.history=db.history.slice(0,28);cur=0;log('问数',q)}render()})
+}
+const reportFallback='报告默认值（本次排名只用于问数，请确认核查顺序）'
+function confirmReport(o,s,origin){
+if(!s||scoped(s)!==s||mode==='deny')return deny()
+if(['basis','error','empty'].includes(mode))return toast('请先恢复正常口径与数据')
+confirmData={o,s,origin,v:db.v,scenario:['sum','tie','trace'].includes(mode)?mode:'normal'}
+modal('确认复盘范围','<div class="sub">'+(page===0&&answer?.span?'当前查询为'+dayText(answer.span)+'。报告按活动全期重新取数，确认后再生成。':'使用完整门店数据重新核对目标，包括未参与排名的门店。')+'</div><label>活动</label>'+select('campaign',[[1,'双十一 · 2026.11.01 – 11.11']],1)+'<label>门店</label>'+scopeChecks(s)+kv('目标口径','支付金额 · 不扣退款')+kv('生成规则','大促复盘 '+version(db.v))+'<label>优先核查依据</label>'+select('order',[['gap',sortName('gap')],['rate',sortName('rate')]],o)+'<div id="origin" class="sub gap">排序来自'+origin+'</div>',b('close','取消')+b('make','生成复盘报告','primary','report'))
+}
+function scopeChecks(s){return '<div class="wrap">'+[...allowed()].map(k=>'<label class="check"><input type="checkbox" name="shops" value="'+k+'" '+(s.includes(k)?'checked':'')+'>'+k+' 店</label>').join('')+'</div>'}
+function picks(){return $$('input[name=shops]:checked').map(x=>x.value).join('')}
+function make(){
+let s=picks(),o=$('#order').value,d=confirmData;if(!s)return toast('至少选择一家门店')
+if(scoped(s)!==s)return deny()
+page=1;period='all';mode='normal'
+run('复盘初稿',['复核门店权限','核对目标和实绩','生成复盘结论和对标表','逐项检查拆解证据'],()=>{
+let h={id:db.reports[0].id+1,v:d.v,o,s,scenario:d.scenario,status:'初稿',comments:[],decisions:{},text:'',source:o===d.o?d.origin:'用户指定'}
+db.reports.unshift(h);rid=h.id;log('生成报告','#'+rid);render();toast('报告 #'+rid+' 已生成')})
+}
+function noteFeedback(k){feedbackKey=k;modal('反馈问题','<label>出错的位置</label>'+select('badtype',['意图识别','指标解析','SQL 生成','归因逻辑','呈现表达'].map(t=>[t,t]),'呈现表达')+'<label>期望得到什么结果？</label><textarea rows="3" id="remark" placeholder="可选，请勿填写顾客隐私"></textarea>',b('close','取消')+b('saveBad','提交反馈','primary'))}
+function htmlDownload(name,body,span=null){
+let dom=document.createElement('div');dom.innerHTML=body;dom.querySelectorAll('.omit').forEach(n=>n.remove())
+dom.querySelectorAll('button[data-a^="num:"]').forEach(n=>{let a=document.createElement('span');a.textContent=n.textContent;if(n.classList.contains('gapval'))a.className='gapval';n.replaceWith(a)})
+dom.querySelectorAll('button:not(.num),.actions-end,.seg,.ic').forEach(e=>{if(e.dataset.a?.startsWith('shop:'))e.replaceWith(e.textContent);else e.remove()});dom.querySelectorAll('.num').forEach(n=>n.replaceWith(n.textContent));dom.querySelectorAll('[data-a]').forEach(e=>e.removeAttribute('data-a'))
+dom.querySelectorAll('[role=button]').forEach(e=>{e.removeAttribute('role');e.removeAttribute('tabindex')})
+dom.innerHTML=dom.innerHTML.replace('点柱形查看当日明细 · 排名按活动全期',(period==='last'?'趋势为最后 7 天':'趋势为活动全期')+' · 排名按活动全期')
+let text='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(name)+'</title><style>'+document.querySelector('style').textContent+'body{padding:24px;max-width:1040px;margin:auto} section{margin-top:16px} .flowX{overflow:auto}</style><body><h1>'+esc(name)+'</h1><p class="sub">双十一 · '+(span?dayText(span):dateRange)+' · 支付金额（不扣退款） · 模拟数据 · 更新于 11 月 12 日</p>'+dom.innerHTML+'</body></html>'
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/html;charset=utf-8'}));a.download=name+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);log('导出',name);toast('已导出 '+name)
+}
+function showDemo(){
+let opts=Object.entries(demoNames).filter(([k])=>!page||!['sum','trace','tie'].includes(k)).filter(([k])=>page!==2||['normal','loading','empty','error','deny'].includes(k)).filter(([k])=>!page||k!=='basis')
+modal('演示设置','<p class="sub">本地模拟，数据和操作记录只保存在当前浏览器。</p><label>当前页状态</label><div class="wrap">'+opts.map(([k,v])=>b('demoMode:'+k,v,mode===k?'soft':'btn')).join('')+'</div>'+(page===0?'<label>下次提问的意图置信度</label>'+select('confidence',[['auto','自动'],['0.85','0.85 · 直接查'],['0.70','0.70 · 先确认'],['0.50','0.50 · 定向澄清'],['0.49','0.49 · 请重述']],conf):'')+hr+b('roles','切换角色','btn','shield')+' '+b('reset','重置本地演示','btn','refresh'),b('close','完成','primary'))
+}
+function demo(k){
+cancel();close();pending=null;mode=k;lastQuestion=''
+if(page===2){keyTerm=k==='empty'?'暂无匹配':'';filterCat='全部';sk=['deny','error'].includes(k)?0:-1;trial=false;if(k==='error'&&role===2&&!db.draft){db.draft=db.order==='gap'?'rate':'gap';store()}}
+if(k==='loading')return run('双十一哪些店没有达标？',page===2?['正在试运行']:page===1?['正在生成复盘报告']:steps,()=>{},true)
+if(page===0&&['tie','sum','trace','basis'].includes(k)){answer={q:k==='sum'||k==='trace'?'A 店的差距在哪？':initialQ,mode:k==='sum'||k==='trace'?'reason':'compare',s:k==='sum'||k==='trace'?'A':allowed(),o:'gap',d:k,v:db.v};cur=-1}
+if(page===0&&k==='normal'){answer=restricted()?null:db.history.find(x=>!x.single&&(!x.d||x.d==='normal'));cur=db.history.indexOf(answer)}
+render()
+}
+function subscription(preview=false){
+if(mode==='deny'||!sourceScope)return deny()
+let d=db.sub,old=d&&d.s===sourceScope&&d.owner===role,rs=rows(sourceScope),first=$('#start')?.value||(old?d.start:'2026-11-13'),end=$('#end')?.value||(old?d.end:'2026-11-30')
+if(preview&&(!first||!end||first<'2026-11-13'||end<first))return toast('请选择演示日 11 月 12 日之后的有效区间')
+modal('本人销售日报','<p class="sub">演示日为 2026 年 11 月 12 日。每天 09:00 发送前一日实绩，双十一活动已结束，请另选生效期。</p>'+kv('接收范围',scopeName(sourceScope)+' · 本人收件箱')+'<div class="split"><div><label>首次发送</label><input id="start" type="date" min="2026-11-13" value="'+first+'"></div><div><label>最后发送</label><input type="date" id="end" min="2026-11-13" value="'+end+'"></div></div>'+(preview?'<div id="sample" class="note">样表 · 最近完整日 11 月 11 日 · 仅预览'+table(['门店','实绩 / 万'],rs.map(x=>[x.k+' 店',x.g[10]]))+'</div>':'')+(old?'<div class="softbox sp">'+tag(d.active?'已启用':'已暂停','good')+'　'+d.start+' 至 '+d.end+row(b('pause',d.active?'暂停':'重新启用')+b('delivery','模拟数据到齐并送达','btn','send',!d.active)+b('repeat','补发本期','btn','refresh',!d.active),'wrap gap')+(d.sent?'<div class="note">收件箱 · 正式日报<br>'+d.sent+' · '+scopeName(d.s)+'<br>已送达 1 份 · 模拟回执</div>':'')+'</div>':''),b('preview','预览样表')+b('enable','确认启用','primary','check',!preview))
+}
+
+function handle(a,el){
+let [act,k,l,m]=a.split(':'),h=report(),s=scoped(answer?.s||ALL)||allowed(),rs=reportRows(),ro=role!==2||mode==='deny'
+if(busy)return
+if(navOpen&&act!=='nav'){navOpen=false;$('#app').classList.remove('reveal')}
+if(job&&!['cancel','nav','page','demo','demoMode','close','normal','new','roles','role'].includes(act))return toast('请先取消正在执行的任务')
+switch(act){
+case 'close':close();break
+case 'nav':if(innerWidth<=800)navOpen=!navOpen;else navHide=!navHide;render(true);break
+case 'page':go(+k);break
+case 'new':answer=null;cur=-1;explicitScope='';query='';pending=null;go(0);query='';$('#ask').value='';$('#ask').focus();break
+case 'roles':modal('切换演示角色',roleNames.map((t,i)=>b('role:'+i,t+'<div class="grow"></div><small>'+['四店 · 问数与复盘','核对、退回或通过','配置与发布 Skill','仅可查看 A 店','可查模拟 SQL'][i]+'</small>',role===i?'soft':'btn',role===i?'check':'shield')).join('').replaceAll('<button','<button style="width:100%;margin:5px 0"'));break
+case 'role':setRole(+k);break
+case 'context':modal('查询详情',context(),'','');break
+case 'num':openSource(k,l,decodeURIComponent(m||''));break
+case 'shop':openSource('S11',k,k+' 店 · 每日实绩');break
+case 'day':modal('11 月 '+k+' 日实绩',table(['门店','支付金额 / 万元'],rs.map(x=>[x.k+' 店',num(x.g[k-1],'S11',x.k,'11 月 '+k+' 日实绩')]))+'<p class="sub">按支付日统计 · 不扣退款</p>');break
+case 'daily':modal('逐日实绩',daily(rs,period==='last'?4:0),'','');break
+case 'demo':showDemo();break
+case 'demoMode':demo(k);break
+case 'normal':demo('normal');break
+case 'apply':modal('申请权限','<p>向数据管理员提交模拟申请，不会发送真实消息。</p><label>申请原因</label><textarea id="applyText" placeholder="简述希望查看的门店或操作"></textarea>',b('close','取消')+b('applyOK','提交申请','primary'));break
+case 'applyOK':if(!$('#applyText').value.trim())return toast('请填写申请原因');log('模拟权限申请',pageNames[page]);close();toast('申请已记录，当前权限保持不变');break
+case 'reset':modal('重置演示数据？','仅清除本原型保存在此浏览器的会话、报告和设置。',b('close','取消')+b('resetOK','确认重置','primary'));break
+case 'resetOK':db=fresh();store();try{sessionStorage.removeItem('mq.role')}catch{};location.hash='';location.reload();break
+case 'hist':if(!db.history[k]||restricted()&&!db.history[k].single)return deny();cur=+k;answer=db.history[cur];pending=null;explicitScope='';query='';go(0);break
+case 'history':case 'stars':modal(act==='history'?'历史提问':'我的收藏',db.history.map((x,i)=>[x,i]).filter(([x])=>(!restricted()||x.single)&&(act==='history'||db.stars.includes(x.q))).map(([x,i])=>b('hist:'+i,'<span class="cut">'+esc(x.q)+'</span>','hist','chat')).join('')||'还没有相关记录','','');break
+case 'events':modal('操作记录',db.log.filter(x=>x.role===roleNames[role]).slice(0,60).map(x=>'<div class="softbox gap"><div class="between"><b>'+esc(x.type)+'</b><small>'+esc(x.at)+'</small></div><p class="sub">'+esc(x.txt)+' · '+version(x.v)+'</p></div>').join('')||'当前角色暂无操作记录','','');break
+case 'steps':modal('本次查询过程',steps.map((t,i)=>'<div class="note"><b>'+I('check')+' '+t+'</b><p class="sub">'+['已识别活动、时间和门店。','根据授权范围准备查询条件。','检查目标与实绩 · 模拟耗时 0.32 秒','按本次结果生成解读并核对来源。'][i]+'</p></div>').join('')+'<p class="sub">模拟查询 · 未连接外部数仓</p>');break
+case 'scope':case 'dates':{
+ const cur=mode==='normal'?answer:null
+ const label=cur?({sale:'销售实绩',reason:'缺口归因',one:'门店排名',compare:'目标对比',total:'总达成率'})[cur.mode]:'销售实绩'
+ const days=[[0,'活动全期 · 11 月 1 日至 11 日'],...Array.from({length:11},(_,i)=>[i+1,'11 月 '+(i+1)+' 日'])]
+ if(cur?.span&&cur.span[0]!==cur.span[1])days.push([-1,dayText(cur.span)])
+ modal('查询条件','<label for="campaign">双十一 · 统计日期</label>'+select('campaign',days,cur?.span?(cur.span[0]===cur.span[1]?cur.span[0]:-1):0)+'<label>授权门店</label>'+scopeChecks(cur?.s||allowed())+'<p class="sub gap">'+(pending?'选好门店后按原问题继续。':'保留当前分析方式 · '+label+(cur&&cur.mode!=='sale'?'。活动目标仅支持全期对比。':''))+'</p>',b('close','取消')+b('pick','应用并查询','primary'))
+ break
+}
+case 'pick':{
+ const selected=picks(),n=+$('#campaign').value,span=n===-1?answer?.span:n?[n,n]:null
+ if(!selected)return toast('请至少选择一家门店')
+ const prev=mode==='normal'&&!pending?answer:null,unresolved=pending
+ close();mode='normal';explicitScope=''
+ if(unresolved&&!unresolved.request){ask(unresolved.q,'',selected,{span});break}
+ const base=unresolved?.request||prev||{mode:'sale',v:db.v,d:'normal',o:db.order,single:restricted()}
+ const q=scopeName(selected)+' · '+dayText(span)+' · '+({sale:base.dir?orderText(base,base.top):'查看实绩',reason:'分析缺口原因',compare:'对比活动目标',one:orderText(base,true),total:'总达成率'})[base.mode]
+ executeQuery({...base,q,s:selected,changed:selected!==base.s,follow:!!prev,span,dateChanged:JSON.stringify(base.span||null)!==JSON.stringify(span),focus:false,own:false})
+ break
+}
+case 'choose':ask(pending.q,'',k);break
+case 'periodChoice':{
+ const base=pending.request,full=k==='full'
+ executeQuery({...base,span:full?null:base.span,dir:full?base.dir:undefined,mode:full?base.mode:'sale',q:base.q+' → '+(full?'按活动全期分析':'只看所选日期实绩')})
+ break
+}
+case 'forced':ask(pending.q,k);break
+case 'sale':ask('再查实绩','sale',s);break
+case 'ask':ask(k?decodeURIComponent(k):'');break
+case 'retry':ask(lastQuestion||initialQ,'retry');break
+case 'cancel':stopCurrent();break
+case 'style':answer.view=k;render(true);break
+case 'follow':log('追问',answer.q);$('#ask').focus();break
+case 'askShop':go(0);log('追问',k+' 店');ask(k+' 店差在哪？');break
+case 'fav':if(db.stars.includes(answer.q))db.stars=db.stars.filter(x=>x!==answer.q);else db.stars.push(answer.q);store();render(true);toast(db.stars.includes(answer.q)?'已收藏':'已取消收藏');break
+case 'positive':db.feed['q'+answer.q]='采纳';log('采纳',answer.q);toast('感谢反馈');render(true);break
+case 'negative':noteFeedback('q'+answer.q);break
+case 'bad':noteFeedback('#'+h.id+' '+k);break
+case 'saveBad':db.feed[feedbackKey]='反馈';log('反馈 · '+$('#badtype').value,feedbackKey+' '+$('#remark').value);close();toast('反馈已记录');render(true);break
+case 'dl':if(!answer||answer.d==='basis'||scoped(answer.s)!==answer.s)return deny()
+let clone=$('.answer').cloneNode(true)
+clone.querySelectorAll('button.actual').forEach(node=>{let a=document.createElement('span');a.className='actual';a.style.width=node.style.width;a.textContent=node.textContent;node.replaceWith(a)})
+clone.querySelectorAll('button.gapval').forEach(node=>{let a=document.createElement('span');a.className='gapval';a.textContent=node.textContent;node.replaceWith(a)})
+clone.querySelectorAll('button[data-a^=shop]').forEach(t=>t.replaceWith(t.textContent));clone.querySelectorAll('.seg').forEach(e=>e.remove())
+let ar=queryRows(answer),ordered=rank(ar,answer.o,answer.dir)
+if(answer.mode==='one')ordered=ordered.filter(x=>x[answer.o]===ordered[0][answer.o])
+if(answer.mode==='sale'&&answer.dir)ar=rank(ar,'a',answer.dir)
+let heading=scopeName(s)+' · '+(answer.mode==='sale'&&!answer.dir?'支付实绩':orderText(answer))
+later(el,()=>htmlDownload('双十一问数结果','<p>'+heading+'</p>'+clone.innerHTML+(answer.view==='table'?'':answer.mode==='sale'?table(['门店','支付金额 / 万元'],ar.map(x=>[x.k+' 店',x.a])):plainTable(ordered)),answer.span));break
+case 'fromChat':{
+ const reset=answer.mode==='sale'||answer.dir&&answer.dir!==defaultDir(answer.o)
+ confirmReport(reset?db.order:answer.o,s,reset?(answer.dir?reportFallback:'报告默认值'):answer.explicit?'用户指定':'沿用本次回答')
+ break
+}
+case 'newreport':confirmReport(db.order,allowed(),'Skill 默认');break
+case 'make':make();break
+case 'jump':$('#r'+k)?.scrollIntoView({behavior:'smooth'});$$('.toc button').forEach(y=>y.classList.toggle('on',el===y));break
+case 'period':period=k;render(true);break
+case 'restore':case 'decision':{
+ if(h.status!=='初稿'||restricted()||scoped(h.s)!==h.s||mode!=='normal')return deny()
+ const next=act==='restore'?'恢复':l
+ if(act==='restore')delete h.decisions[k];else h.decisions[k]=l
+ log(next,'报告 #'+rid+' · '+k);render(true)
+ toast(next==='忽略'?'已从本稿移除，可恢复':next==='恢复'?'已恢复本条':'已采纳，保留在本稿中');break
+}
+case 'versions':modal('历史报告与版本',db.reports.filter(x=>scoped(x.s)).map(x=>'<div class="softbox sp">'+row('<b>双十一复盘 #'+x.id+'</b>'+tag(x.status),'between')+'<div class="sub gap">'+scopeName(scoped(x.s))+' · Skill '+version(x.v)+' · '+sortName(x.o)+'</div>'+b('read:'+x.id,'打开报告','link','right')+'</div>').join('')||'暂无可见报告','','');break
+case 'read':rid=+k;period='all';go(1);break
+case 'comments':case 'return':
+if(restricted()||scoped(h.s)!==h.s)return deny()
+let ret=act==='return'
+modal(ret?'退回修改':'评论 · 报告 #'+h.id,(h.comments.map(c=>'<div class="softbox gap"><b>'+esc(c.who)+'</b><div class="sub">'+esc(c.t)+'</div></div>').join('')||'暂时没有评论')+'<label>补充意见</label><textarea id="comment" rows="4" placeholder="填写需要核查的内容"></textarea>'+b('mention','@ 林知夏','link')+b('mention2','@ 周彦','link'),b('close','取消')+b(ret?'returnOK':'commentOK',ret?'确认退回':'添加评论','primary'));break
+case 'mention':case 'mention2':$('#comment').value+=act==='mention'?'@林知夏 ':'@周彦 ';$('#comment').focus();break
+case 'commentOK':case 'returnOK':{let txt=$('#comment').value.trim();if(!txt)return toast('请填写意见')
+if(act==='returnOK'){if(role!==1||h.status!=='待审核')return deny();h.status='已退回';h.returnNote=txt}
+h.comments.push({who:roleNames[role],t:txt});log(act==='returnOK'?'退回报告':'添加评论','#'+rid);close();render(true);toast('意见已保存');break}
+case 'edit':{
+ if(restricted()||scoped(h.s)!==h.s||mode!=='normal')return deny()
+ const note=h.status==='已退回'?(h.returnNote||h.comments.at(-1)?.t):''
+ modal('修改报告 · 另存新稿',(note?'<div class="note" style="overflow-wrap:anywhere"><b>退回意见</b><br>'+esc(note)+'</div>':'')+'<label for="editOrder">优先核查依据</label>'+select('editOrder',[['gap',sortName('gap')],['rate',sortName('rate')]],h.o)+'<div class="softbox gap" id="editPreview"></div><label for="editText">核查意见（可选）</label><textarea id="editText" rows="3" placeholder="例如，请门店核实商场活动">'+esc(h.text)+'</textarea><p class="sub gap">沿用原数据和版本，修改后重新送审。经营数字由系统核算。</p>',b('close','取消')+b('editOK','核对并另存','primary'))
+ previewOrder();break
+}
+case 'editOK':{
+ const txt=$('#editText').value.trim(),o=$('#editOrder').value
+ if(restricted()||scoped(h.s)!==h.s||mode!=='normal'||!['gap','rate'].includes(o))return deny()
+ if(/\d/.test(txt))return toast('经营数字由系统核算，请只填写核查意见')
+ if(o===h.o&&txt===h.text&&h.status!=='已通过')return toast('请调整排序或修改核查意见')
+ const decisions={...h.decisions}
+ if(o!==h.o)delete decisions.main
+ const item={...h,id:db.reports[0].id+1,o,source:o!==h.o?'修改稿指定':h.source,text:txt,status:'初稿',comments:[],returnNote:'',decisions,parent:h.id}
+ db.reports.unshift(item);rid=item.id;log('修改并复核','#'+rid+' · '+sortName(o));close();render();toast('已另存新稿，请重新送审');break
+}
+case 'submit':if(h.status==='已退回')return toast('请先按退回意见修改初稿');later(el,()=>{h.status='待审核';log('送审','#'+rid);render(true);toast('已提交审核 · #'+rid)});break
+case 'approve':if(role!==1||h.status!=='待审核')return deny()
+later(el,()=>{h.status='已通过';log('审核通过','#'+rid);render(true);toast('已审核 · #'+rid)});break
+case 'export':case 'share':
+if(h.status!=='已通过'||restricted()||scoped(h.s)!==h.s||mode!=='normal')return deny()
+if(act==='share'){let link=location.href.split('#')[0]+'#report='+rid
+modal('分享本地报告','<p>演示链接仅适用于保存了此报告的当前浏览器。打开时按当前角色重新验权。</p><input class="sp" id="url" readonly value="'+esc(link)+'">',b('read:'+rid,'打开预览')+b('copy','复制链接','primary','copy'));break}
+let body='<p>'+scopeName(h.s)+' · 审核通过 · Skill '+version(h.v)+' · '+sortName(h.o)+'</p>'+$$('#content section').map(n=>n.outerHTML).join('')
+later(el,()=>htmlDownload('双十一复盘报告 #'+rid,body));break
+case 'copy':$('#url').select();try{document.execCommand('copy');toast('已复制本地链接')}catch{toast('请手动复制链接')}break
+case 'subscribe':subscription();break
+case 'preview':subscription(true);break
+case 'enable':{if(!$('#sample'))return;let start=$('#start').value,end=$('#end').value
+later(el,()=>{let key=[role,sourceScope,start].join('/'),sent=db.receipts?.[key]||null;db.sub={start,end,s:sourceScope,owner:role,key,active:true,sent};log('启用订阅',start);close();subscription();toast('已启用 · 日报 01')});break}
+case 'pause':if(db.sub?.owner!==role)return deny();db.sub.active=!db.sub.active;log('订阅状态',db.sub.active?'启用':'暂停');subscription();break
+case 'delivery':case 'repeat':{let d=db.sub;if(!d?.active||d.owner!==role||scoped(d.s)!==d.s)return deny();if(d.sent||db.receipts?.[d.key])return toast('本期已送达，跳过重复投递')
+let date=new Date(d.start+'T12:00:00Z');date.setUTCDate(date.getUTCDate()-1);d.sent=date.toISOString().slice(0,10);db.receipts??={};db.receipts[d.key]=d.sent;log('模拟日报送达',d.sent);subscription();toast('模拟送达成功');break}
+case 'skill':sk=+k;render();break
+case 'backSk':sk=-1;render();break
+case 'cat':filterCat=k;render(true);break
+case 'clearSk':keyTerm='';filterCat='全部';mode='normal';render();break
+case 'saveDraft':case 'trial':{if(ro)return deny();let val=$('#draft').value
+if(val===db.order&&mode!=='error')return toast('请先修改默认排序')
+db.draft=val;trial=false;log('保存草稿',sortName(val));if(act==='saveDraft'){render();toast('草稿已保存');break}
+mode='normal';run('试运行',['读取四店样例','比对金额和排名','核对用户指定顺序'],()=>{trial={old:trialData(db.order),next:trialData(db.draft),v:db.v};log('试运行',trialOK()?'通过':'未通过');render()});break}
+case 'publish':if(!trialOK()||ro)return deny();modal('确认发布 '+version(db.v+1),'默认排序将改为 <b>'+sortName(db.draft)+'</b>。新建复盘按新规则运行，已生成的报告与进行中的任务继续使用原版本。用户明确指定的排序仍优先。',b('close','取消')+b('publishOK','确认发布','primary','send'));break
+case 'publishOK':if(!trialOK()||ro)return deny();later(el,()=>{db.order=db.draft;db.draft=null;db.v++;trial=false;log('发布 Skill',sortName(db.order));close();render();modal('已发布 '+version(db.v),'新建一份报告，验证排序变化。',b('close','完成')+b('newreport','新建报告','primary','report'))});break
+}}
+document.addEventListener('click',e=>{
+let el=e.target.closest('[data-a]');if(el&&!el.disabled){handle(el.dataset.a,el);return}
+if(e.target.classList.contains('shade'))close()
+if(navOpen&&!e.target.closest('.nav')){navOpen=false;$('#app').classList.remove('reveal')}
+})
+document.addEventListener('input',e=>{if(e.target.id==='ask')query=e.target.value
+if(e.target.id==='search'){keyTerm=e.target.value;$('#skillRows').innerHTML=skillRows()}})
+document.addEventListener('change',e=>{let id=e.target.id
+if(id==='editOrder')previewOrder()
+if(id==='order')$('#origin').textContent='排序来自用户指定'
+if(id==='confidence')conf=e.target.value
+if(id==='draft'){trial=false;let btn=$('[data-a="publish"]');if(btn)btn.disabled=true;let p=$('.split>.card:nth-child(2)');if(p)p.innerHTML='<h2>版本对照</h2><p class="sub sp">配置已修改，请重新试运行。</p>'+b('publish','发布 '+version(db.v+1),'primary sp','send',true)}
+if(['start','end'].includes(id)&&$('#sample')){$('#sample').remove();$('[data-a="enable"]').disabled=true}
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(menuState||$('.dialog'))close();else if(job){stopCurrent()}else if(navOpen){navOpen=false;render(true)}}
+if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey){if(e.target.id==='ask'){e.preventDefault();ask()}else if(e.target.tagName!=='BUTTON'&&e.target.dataset.a)handle(e.target.dataset.a,e.target)}})
+function deep(){let n=Number(location.hash.split('=')[1]);if(location.hash.startsWith('#report=')&&db.reports.some(x=>x.id===n)){rid=n;go(1)}else render()}
+try{role=Number(sessionStorage.getItem('mq.role')||0)}catch{};if(restricted()&&!answer?.single){answer=null;cur=-1}addEventListener('hashchange',deep);deep()
+</script></body></html>

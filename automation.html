@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Agent · 大促复盘自动化</title>
+<style>
+:root{--ink:#182638;--mute:#657485;--soft:#8a97a7;--br:#e4e9ed;--paper:#f6f8fa;--teal:#00877f;--green:#006e68;--light:#e2f5f2;--bar:#1aafa2;--warn:#ab5d15;--nav:224px;--head:65px}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:white;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;white-space:nowrap;padding:6px 9px;transition:background .14s,color .14s}button:hover{background:#edf2f4;color:var(--green)}button:disabled{opacity:.47;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:2px solid #169a95;outline-offset:2px}input,textarea,select{padding:9px 11px;border:1px solid #dbe2e8;border-radius:8px;outline:none;width:100%;background:white}input:focus,textarea:focus,select:focus,.composer:focus-within{border-color:#6cbfb7;box-shadow:0 0 0 3px #008e810d}input[type=checkbox]{width:auto;accent-color:var(--teal)}textarea{resize:vertical}a{color:var(--teal)}.ico{width:18px;height:18px;flex:none;vertical-align:-4px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.row,.wrap,.between,.stack,.shell{display:flex;align-items:center;gap:10px}.wrap{flex-wrap:wrap}.between{justify-content:space-between}.stack{flex-direction:column;align-items:stretch;gap:16px}.grow{flex:1;min-width:0}.small,small{font-size:12px}.sub{font-size:13px;color:var(--mute)}.muted{color:var(--mute)}.accent{color:var(--teal)}.warn{color:var(--warn)}.b{font-weight:600}.sp{margin-top:16px}.gap{margin-top:9px}.cut{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.line{height:1px;background:var(--br);margin:20px 0}h1{font-size:23px;letter-spacing:-.4px;line-height:1.5}h2{font-size:18px;line-height:1.5}h3{font-size:15px}.btn,.primary,.soft{font-size:13px;font-weight:500;min-height:35px;padding:7px 13px;border:1px solid var(--br);background:white}.primary{background:var(--teal);color:white;border-color:var(--teal);box-shadow:0 1px 2px #004b4620}.primary:hover{background:var(--green);color:white}.soft{color:var(--green);background:#edf9f7;border-color:#d2eee9}.soft:hover{background:#d9f4f0}.ic{padding:7px;color:var(--mute)}.link{font-size:13px;padding:3px 4px;color:var(--green)}.tag{display:inline-flex;align-items:center;gap:5px;background:#eff3f6;color:var(--mute);font-size:12px;border-radius:6px;line-height:1.6;padding:2px 7px;font-weight:500;white-space:nowrap}.good{background:#e5f7f3;color:#007b70}.gold{background:#fff3e4;color:var(--warn)}.dot{width:7px;height:7px;background:var(--bar);border-radius:50%;display:inline-block;flex:none}
+.shell{height:100dvh;align-items:stretch;gap:0}.nav{background:#f5f8fa;border-right:1px solid var(--br);width:var(--nav);padding:0 14px 14px;display:flex;flex-direction:column;flex:none;overflow:auto}.brand{height:76px;gap:9px;padding:0 7px;flex:none}.brand b{font-size:20px;letter-spacing:-.5px}.brand span{font-size:15px;letter-spacing:-.55px;font-weight:600;margin-left:5px}.brand svg{width:32px}.nav .new{margin:7px 1px 22px;height:42px;flex:none;font-size:14px;border-radius:10px}.nav .tab,.hist{width:100%;justify-content:flex-start;text-align:left;gap:12px;height:42px;flex:none;font-weight:500;padding:0 13px;margin:1px 0;color:#445265}.nav .tab.on,.hist.on{color:var(--green);background:#dff2ef;font-weight:600}.nav .tab .ico{width:19px;height:19px}.nav .line{margin:20px 8px}.nav .section{padding:4px 12px 9px;color:#8995a3;font-size:12px;letter-spacing:.35px}.hist{font-size:13px;font-weight:400;gap:9px;height:36px;padding:0 11px;color:#536173}.hist .ico{width:15px;color:#8694a1}.hist.on{background:#e8eef2;color:#263b4c;font-weight:500}.nav .bottom{margin-top:auto;padding-top:36px}.profile{padding:14px 7px 2px;border-top:1px solid var(--br);margin-top:12px;cursor:pointer;width:100%;text-align:left;border-radius:0}.avatar{height:33px;width:33px;border-radius:50%;background:#d9eee9;color:#047168;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}.profile div{line-height:1.4}.profile small{color:var(--mute);font-size:11px}
+main{flex:1;min-width:0;overflow:auto;background:#f8fafb}header{height:65px;padding:0 28px;border-bottom:1px solid var(--br);background:white}header h3{font-size:16px}.wrap,.between{flex-wrap:wrap}.top{justify-content:space-between}.nav .tab .tag{margin-left:auto}.profile{cursor:default}.nav .brand{margin-bottom:12px}.stage{max-width:1320px;margin:auto;padding:26px clamp(20px,3vw,46px) 54px}.cols{display:grid;grid-template-columns:minmax(340px, .92fr) minmax(420px,1.24fr);gap:22px;align-items:start}.cols>*{min-width:0}.paper{background:white;border:1px solid #e1e7eb;border-radius:15px;padding:23px;box-shadow:0 2px 5px #24334103}.paper h2{font-size:17px}.band{border:1px solid #d3e9e5;border-radius:11px;padding:13px 17px;background:#eff9f7;color:#245954;margin:17px 0 20px}.band .ico{color:var(--teal)}.band .btn{color:#146e64;border-color:#c1e2dd}.band .sub{color:#4a756f}.box{background:#f5f8fa;padding:13px 16px;border-radius:10px}.sectionTitle{display:flex;align-items:center;gap:9px}.sectionTitle .ico{color:var(--teal);width:20px;height:20px}
+label,legend,.label{display:block;font-weight:550;font-size:13px;margin-bottom:7px}input,textarea,select{font-size:14px}input,select{height:41px}.field{margin-top:17px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}.choice{display:flex;gap:8px}.choice label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:500;padding:8px 0;border-radius:8px;border:1px solid var(--br);cursor:pointer;margin:0}.choice label:has(:checked){background:#eefaf8;color:#00766c;border-color:#99d4ce}input[type=checkbox]{height:15px;margin:0;width:15px}.primary.wide{width:100%;font-size:14px;min-height:42px}.kv{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:8px 0}.kv>:first-child{color:var(--mute);flex:none}.kv>:last-child{text-align:right;overflow-wrap:anywhere}.report{overflow:hidden;padding:0}.report>section{padding:19px 24px}.report>section+section{border-top:1px solid var(--br)}.report .hero{background:linear-gradient(115deg,#eefaf7,#f8fdfc);padding-top:21px}.hero h2{font-size:19px;margin:8px 0 3px}.report .sub{line-height:1.7}.report h3{font-weight:600}.report .stats{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0}.stats>div{padding-left:17px;border-left:1px solid var(--br)}.stats>div:first-child{padding:0;border:none}.stats b{display:block;font-size:24px;font-weight:600;letter-spacing:-.6px}.stats small{font-weight:400;margin-left:3px;letter-spacing:0}.ref{padding:0 4px;color:var(--green);font-weight:500;font-size:12px;border-radius:4px;background:#eaf7f5}.ref:hover{background:#cceee9}.note{padding:11px 14px;background:#eef8f7;color:#12655d;border-radius:8px;font-size:13px;line-height:1.75}.note.warn{background:#fff6e8;color:#96540d}.report p+p{margin-top:7px}
+.tbl{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{padding:10px 9px;text-align:right;border-bottom:1px solid #eef1f4}th{background:#f6f8fa;font-weight:500;color:#5a6c7d;font-size:12px}td:first-child,th:first-child{text-align:left}td input{padding:5px 7px;height:34px;width:95px}.bar{height:6px;background:#e8efef;border-radius:4px;overflow:hidden;width:65px;max-width:100%}.bar div{height:100%;background:#13ab9e;border-radius:4px}.meter{display:flex;gap:9px;align-items:center;justify-content:flex-end}.meter span{min-width:41px}.report .tbl{margin:10px 0}.report .tbl .warn{font-weight:600}.item{display:flex;text-align:left;width:100%;justify-content:flex-start;gap:14px;padding:17px 14px;white-space:normal;border-bottom:1px solid var(--br);border-radius:0}.item:last-child{border-bottom:none}.item .ico{color:var(--teal)}.item .sub{display:block}.item b{font-weight:600}.mini{width:36px;height:36px;background:#e6f6f3;border-radius:10px;display:grid;place-items:center;flex:none;color:var(--green)}.mini .ico{width:20px;height:20px}.status{display:flex;align-items:center;gap:12px;margin:17px 0 7px}.stack .paper{margin:0}.empty{text-align:center;padding:38px 12px}.empty .ico{color:var(--teal);height:30px;width:30px}.empty h3{margin:9px 0 4px}.sub a{text-decoration:none}.foot{padding-top:13px;font-size:12px;color:var(--mute)}.nav .hist{overflow:hidden}.hint{font-size:13px;color:var(--mute);margin-top:5px}.step{color:#00877f;margin-right:7px;font-size:12px}.compact{max-width:900px;margin:0 auto}.bottom .tab{font-size:13px}.top .clock{color:#405567;font-size:13px}.top .clock .ico{color:#07877e}.badge{font-size:12px;color:#5a706f;display:flex;align-items:center;gap:6px}.draft{background:#e4f6f1;color:#08796a}.ready{border-left:3px solid var(--teal);padding-left:14px}
+dialog{width:min(570px,94vw);border:1px solid var(--br);border-radius:16px;color:var(--ink);padding:0;max-height:90dvh;box-shadow:0 16px 72px #19384926}dialog::backdrop{background:#152b4042}dialog header,dialog footer{position:sticky;z-index:1;top:0;background:#fff;padding:0 21px}dialog footer{top:auto;bottom:0;border-top:1px solid var(--br);justify-content:flex-end;padding:15px 21px}.body{padding:19px 22px}.body textarea{min-height:95px}.body .tbl{margin:10px 0}.err{color:#b64836;font-size:13px}.err:empty{display:none}.err:not(:empty){padding-top:10px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#203646;color:white;padding:10px 17px;border-radius:9px;box-shadow:0 5px 18px #20364621;max-width:90vw;z-index:40;pointer-events:none}.toast:empty{display:none}.mobile{display:none}.logrow{padding:15px 0;border-bottom:1px solid var(--br)}.logrow:last-child{border:none}.logrow summary{cursor:pointer;font-weight:550}.trail{border-left:1px solid #c5e5e1;margin:12px 0 0 8px;padding-left:18px}.trail p{margin:12px 0;position:relative}.trail p:before{content:"";position:absolute;top:8px;left:-23px;background:#2bb4a8;border:2px solid white;width:6px;height:6px;border-radius:50%}.trail small{color:#607181;display:block}.labelbar{display:flex;align-items:center;justify-content:space-between}.labelbar label{margin:0}
+@media(max-width:1190px){:root{--nav:195px}.stage{padding:22px 20px}.cols{gap:15px}.paper:not(.report),.report>section{padding:18px}.stats b{font-size:22px}.brand b{font-size:18px}.brand span{font-size:13px}.bar{width:41px}}
+@media(max-width:1020px){.nav{display:none}.mobile{display:flex}.nav.show{display:flex;position:fixed;z-index:6;inset:0 auto 0 0;width:235px;box-shadow:0 0 0 150vw #23334144}.top{padding:0 16px}.cols{grid-template-columns:minmax(300px,.9fr) minmax(370px,1.1fr)}}
+@media(max-width:780px){.cols{display:flex;flex-direction:column;align-items:stretch}.stage{padding:18px 13px 35px}.brand b{font-size:20px}.hide{display:none}.top{padding:0 10px;height:55px}.top h3{font-size:14px}.top .row{gap:5px}.top .btn{padding:5px 7px;font-size:12px}.top .clock{font-size:12px}.stage h1{font-size:20px}.band{padding:11px 13px;margin:14px 0}.stats b{font-size:20px}.stats>div{padding-left:8px}.report>section{padding:16px 13px}.stats .sub{font-size:12px}.paper:not(.report){padding:16px}.pair{gap:9px}.bar{display:none}th,td{padding:9px 5px}.report .tbl table{font-size:12px}.sectionTitle{gap:5px}.kv{font-size:12px}.body{padding:15px}.top .clock .ico{display:none}.toast{width:max-content}.band .row{align-items:flex-start}.band .row .ico{margin-top:3px}.band .row div{min-width:0}.band .wrap{gap:5px}.band button{font-size:12px;padding:6px 8px}.item{padding:12px 0;gap:7px}.item .mini{display:none}.report .hero h2{font-size:17px}.stats small{font-size:10px}}
+@media(min-width:1021px) and (max-height:850px){.stage{padding-top:15px}.band{margin:11px 0 14px;padding:9px 15px}.field{margin-top:12px}.paper:not(.report){padding:17px}.kv{padding:5px 0}.box{padding:9px 13px}.top{height:55px}.sp{margin-top:12px}.hero h2{margin:0}.report>section{padding:15px 20px}.report .stats{margin:12px 0}}
+@media(max-width:780px){.report .hero h2{margin:0}.report .hero .sub{font-size:12px}.toast{bottom:auto;top:8px}.tbl input{width:70px}.tbl select{padding:4px;font-size:12px;max-width:100px}}
+.prior{color:var(--mute);text-decoration:line-through}.ref{padding:3px 7px;font-weight:500}.ref:after{content:' ›';font-size:13px}.logrow summary{color:#486074;font-size:13px}.logrow[open] summary{color:var(--ink)}.logrow:last-child{padding-bottom:0}.item .grow{display:grid;gap:3px}.item .tag{flex:none}.note+.wrap{gap:8px}.choice label{min-width:0}.stats b{overflow-wrap:anywhere}.toast{font-size:13px}.paper details summary:focus-visible{outline:2px solid var(--teal)}@media(max-width:470px){.item .tag{padding:2px 5px;font-size:11px}.item b{font-size:13px}.report .ref{font-size:11px}.stats b{font-size:18px}.stats{gap:3px}.stats>div{min-width:0}.toast{top:auto;bottom:16px}.kv{flex-wrap:wrap;gap:3px 9px}.kv>:last-child{margin-left:auto}}
+.nav .hist{height:57px;padding:0 9px}.hist small{display:block;color:#647689;margin-top:2px;font-size:11px;font-weight:400}.hist.on{background:#e0f2ef;color:var(--green)}.hist.on .ico{color:var(--green)}.hist .cut{min-width:0}.logrow summary{line-height:1.8}.body .wrap .btn{white-space:normal}@media(max-width:780px){.stage .cols:has(.needs-action) .needs-action{order:-1}.stage .cols:has(.needs-action) .stack{order:0}}
+</style></head><body>
+<div id="app" class="shell"></div><dialog id="modal" aria-labelledby="dlgtitle"></dialog><div id="toast" class="toast" role="status"></div>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={chat:'M20 11a8.5 8.5 0 0 1-9 8.4L4 21l1.3-5a8.5 8.5 0 1 1 14.7-5Z M8 10h8m-8 4h5',report:'M5 3h10l4 4v14H5z M14 3v5h5M9 16v-2m3 2v-5m3 5v-3',box:'M12 2 3 7l9 5 9-5-9-5ZM3 12l9 5 9-5M3 17l9 5 9-5',menu:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM9 4v16',plus:'M12 5v14M5 12h14',down:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',back:'M20 12H4m7 7-7-7 7-7',up:'M12 20V4m-7 7 7-7 7 7',x:'M6 6l12 12M6 18 18 6',ok:'m4 12 5 5L20 6',check:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-13 0 3 3 5-6',sliders:'M3 6h7m4 0h7M3 18h11m4 0h3M3 12h2m4 0h12M10 4v4h4V4zM14 16v4h4v-4zM5 10v4h4v-4z',filter:'M3 5h18l-7 8v6l-4 2v-8z',db:'M4 6a8 3.5 0 1 0 16 0 8 3.5 0 1 0-16 0M4 6v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0',grid:'M3 4h18v16H3zM3 10h18M3 15h18M10 4v16',bars:'M4 20v-7h3v7zm7 0V5h3v15zm7 0V9h3v11z',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2',star:'m12 2 3 6.5 7 .8-5 5 1.2 7-6.2-3.4L5.8 21l1.2-7-5-5 7-.8Z',exp:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',copy:'M9 8h11v13H9zM15 5V3H4v13h2',like:'M7 10 12 3q3 0 2 5l-.5 2H20q2 0 1 4l-2 6H7zm0 0H3v10h4',dislike:'M7 14 12 21q3 0 2-5l-.5-2H20q2 0 1-4l-2-6H7zm0 0H3V4h4',arrow:'M5 19 19 5M6 5h13v13',info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v5m0-9v.1',shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6',file:'M5 3h10l4 4v14H5z M14 3v5h5M9 12h6m-6 4h5',share:'M6 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 2a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 16a3 3 0 1 0 0 6 3 3 0 1 0 0-6M9 11l6-5M9 14l6 4',bell:'M5 10a7 7 0 1 1 14 0v5l2 3H3l2-3zM10 21h4',search:'M20 20l-5-5M3 10a7 7 0 1 0 14 0 7 7 0 0 0-14 0',edit:'m4 16 12-12 4 4-12 12-5 1zM14 6l4 4',refresh:'M20 11a8 8 0 0 0-14-5L3 9m0-6v6h6M4 13a8 8 0 0 0 14 5l3-3m0 6v-6h-6',stop:'M6 6h12v12H6z',chat2:'M4 4h16v13H9l-5 4zm4 5h8m-8 4h5',spark:'M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 2v6m-3-3h6',link:'M10 14l4-4m-6 2-2 2a4 4 0 0 0 6 6l3-3m1-5 2-2a4 4 0 0 0-6-6l-3 3',send:'m3 4 18 8-18 8 3-8Zm3 8h15',history:'M4 9a9 9 0 1 1 0 6M4 4v5h5m3-2v5l3 2',calendar:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16'}
+function I(n){return n?'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="'+paths[n]+'"/></svg>':''}
+const logo='<svg class="spark" viewBox="0 0 36 36"><path fill="#00877f" d="M2 26V10Q2 0 10 6l9 9-6 6-4-4v9a3.5 3.5 0 0 1-7 0"/><path fill="#25bfaa" d="M10 26 26 6q8-6 8 4v16a3.5 3.5 0 0 1-7 0v-9l-9 11q-6 6-8-2"/></svg>'
+function b(a,s,cl='btn',i='',disable=false,title=''){return '<button type="button" data-a="'+esc(a)+'" class="'+cl+'" '+(disable?'disabled ':'')+(title?'title="'+esc(title)+'" aria-label="'+esc(title)+'"':'')+'>'+I(i)+s+'</button>'}
+const ic=(a,i,name)=>b(a,'','ic',i,false,name),tag=(t,c='')=>'<span class="tag '+c+'">'+t+'</span>',kv=(l,v)=>'<div class="kv"><span>'+l+'</span><span>'+v+'</span></div>',row=(x,c='row')=>'<div class="'+c+'">'+x+'</div>',hr='<div class="line"></div>',tr=(a,t='td')=>'<tr>'+a.map(v=>'<'+t+'>'+v+'</'+t+'>').join('')+'</tr>',table=(header,body,cl='')=>'<div class="tbl"><table class="'+cl+'"><thead>'+tr(header,'th')+'</thead><tbody>'+body.map(x=>tr(x)).join('')+'</tbody></table></div>'
+function select(id,options,value,cl=''){return '<select id="'+id+'" class="'+cl+'">'+options.map(([v,l])=>'<option value="'+esc(v)+'" '+(v==value?'selected':'')+'>'+esc(l)+'</option>').join('')+'</select>'}
+const data=[['A',100,80,[5,7,6,5,7,8,6,7,8,9,12]],['B',40,30,[2,2,3,2,3,2,2,3,3,3,5]],['C',null,15,[1,1,1,1,1,1,1,1,2,2,3]],['D',0,7,[.3,.4,.4,.5,.6,.4,.5,.6,.7,1,1.6]]]
+
+// 本地演示时钟按北京时间显示，所有金额在计算时使用整数元。
+const key='mq.campaign.review.1',all='ABCD',base='2026-11-12T08:59',campaign='2026-11-11',cutoff='2026-11-12T08:00'
+const clone=x=>JSON.parse(JSON.stringify(x)),fmt=n=>Number((n/10000).toFixed(4)).toLocaleString('zh-CN',{maximumFractionDigits:4}),pct=(a,t)=>Number((a*100/t).toFixed(2))+'%',printTime=t=>t.slice(5).replace('-',' 月 ').replace('T',' 日 '),scope=s=>[...s].join('、')+' 店',orderName=o=>o==='gap_desc'?'销售缺口从大到小':'达成率从低到高'
+const plusMinutes=(t,n)=>new Date(Date.parse(t+'Z')+n*60000).toISOString().slice(0,16)
+const sum=(a,f)=>a.reduce((s,x)=>s+x[f],0)
+function sourceData(){
+ return Object.fromEntries(data.map(([id,t,a,daily])=>[id,{id,target:t==null?null:t*10000,days:daily.map(v=>Math.round(v*10000)),missing:0}]))
+}
+const blankDraft=()=>({campaign_id:campaign,stores:state.access,run_at:state.now<'2026-11-12T09:00'?'2026-11-12T09:00':plusMinutes(state.now,1),order:'gap_desc'})
+const init=()=>({now:base,rows:sourceData(),access:all,scenario:'ok',batch:1,updated:cutoff,tasks:[],mail:[],logs:[],next:1,screen:'home',current:0})
+function loadState(){try{return JSON.parse(localStorage.getItem(key))||init()}catch{return init()}}
+let editing=0,state=loadState(),draft=blankDraft(),preview=null,activeReport=null,viewId=0,noticeTimer
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('#toast').textContent='本次记录仅在此页面保留，请不要刷新。'}}
+const task=()=>state.tasks.find(t=>t.id===state.current)
+const can=s=>[...s].every(k=>state.access.includes(k))
+const names={M1:'metric_rules',M2:'data_coverage',M3:'metric_query',M4:'factor_calc',M5:'evidence_lookup',M7:'subscription',M8:'inbox_delivery'}
+const scenarios={ok:'正常运行',basis:'实绩改为净销售额',off:'指标版本不可用',duplicate:'重复记录',short:'只返回部分门店',bad:'A 店拆解合计 19 万元',lost:'缺少 A 店客流来源 F11',noCore:'找不到对标表 T11',conflict:'解读与对标表冲突',retry:'首次发送失败，重试成功',fail:'两次发送都失败',unknown:'回执不明'}
+function startLog(t,action){
+ const record={id:state.logs.length+1,at:state.now,task:t.id||0,stores:t.stores,action,batch:state.batch,version:t.version||'v1.0',steps:[],end:''}
+ state.logs.unshift(record);return record
+}
+function trace(r,step,id,desc,status='完成'){
+ if(!r)return
+ r.steps.push({step,id,desc,status,ref:'R'+r.id+'-'+String(r.steps.length+1).padStart(2,'0')})
+}
+function validate(d){
+ if(d.campaign_id!==campaign)return '要复盘哪场活动？请选择双十一。'
+ if(!d.stores)return '要看哪些门店？请至少选一家。'
+ if(!can(d.stores))return '当前权限已变，请重新选择门店。'
+ if(!d.run_at||!d.run_at.startsWith('2026-')||d.run_at<=state.now||d.run_at<='2026-11-11T23:59')return '请选择 2026 年内、活动结束后且晚于演示时钟的出稿时间。'
+ if(state.scenario==='off')return '当前指标版本不可用，请在演示设置中恢复后再预约。'
+ return ''
+}
+function previewTask(d){
+ const issue=validate(d);if(issue)return {issue}
+ const r=startLog(d,'预览')
+ trace(r,1,'M1','确认支付金额 TRD_GMV v1.0')
+ trace(r,2,'M2','仅预览演示样例，不生成投递回执')
+ r.end='待本人确认'
+ return {draft:clone(d),report:calculate(d,null,true)}
+}
+function original(){return state.tasks.find(t=>t.id===editing)}
+function editable(t){return t&&can(t.stores)&&['已预约','已暂停'].includes(t.status)&&!t.pending&&!t.receipt}
+function duplicate(d){
+ return state.tasks.find(t=>t.id!==editing&&editable(t)&&t.campaign_id===d.campaign_id&&t.stores===d.stores&&t.run_at===d.run_at&&t.order===d.order&&t.metric==='TRD_GMV'&&t.version==='v1.0')
+}
+function editTask(t){
+ if(!editable(t))return
+ editing=t.id
+ draft={campaign_id:t.campaign_id,stores:t.stores,run_at:t.run_at,order:t.order}
+ if(draft.run_at<=state.now)draft.run_at=''
+ state.current=0;state.screen='home';preview=null;viewId=0;save();render(true)
+}
+function book(p){
+ if(!p?.draft||JSON.stringify(draft)!==JSON.stringify(p.draft))return '任务条件有变化，请重新预览。'
+ const issue=validate(p.draft);if(issue)return issue
+ if(duplicate(p.draft))return '已有相同预约，请返回修改。'
+ if(editing){
+  const old=original()
+  if(!editable(old))return '原任务状态已变化，请重新打开任务。'
+  const before=printTime(old.run_at)+' · '+scope(old.stores)+' · '+orderName(old.order)
+  Object.assign(old,p.draft)
+  old.message=old.status==='已暂停'?'已保存修改，继续任务后才会出稿。':'到点自动核对数据并生成初稿。'
+  const r=startLog(old,'修改预约')
+  trace(r,2,'M7',before+' → '+printTime(old.run_at)+' · '+scope(old.stores)+' · '+orderName(old.order))
+  r.end=old.status;state.current=old.id;editing=0
+  return ''
+ }
+ const t={...p.draft,id:state.next++,version:'v1.0',metric:'TRD_GMV',owner:'林知夏',period:['2026-11-01','2026-11-11'],status:'已预约',message:'到点自动核对数据并生成初稿。',created:state.now,receipt:null}
+ state.tasks.unshift(t);state.current=t.id
+ const r=startLog(t,'确认预约');trace(r,2,'M7','已保存单次任务 #'+t.id+'，'+printTime(t.run_at)+' 触发');r.end='已预约'
+ return ''
+}
+// M2 查覆盖，M3 汇总，M4 复核贡献，M5 绑定来源。样例预览始终与收件箱隔离。
+function calculate(t,r,sample=false){
+ const sim=sample?'ok':state.scenario,source=sample?sourceData():state.rows
+ const stop=(step,id,text)=>{trace(r,step,id,text,'停止');return {issue:text}}
+ if(!can(t.stores))return {issue:'权限已变化，请确认当前可见的门店。'}
+ if(sim==='off'||sim==='basis')return stop(4,'M1',sim==='off'?'任务绑定的支付金额 v1.0 暂不可用。请恢复口径后补跑。':'实绩已扣退款，目标按支付金额制定。请补充未扣退款的支付金额。')
+ trace(r,4,'M1','支付金额 v1.0 · 按支付日，不扣退款')
+ const list=[...t.stores].map(k=>source[k])
+ for(const x of list){
+  if(!x||x.days.length!==11)return stop(4,'M2','未取得完整的 11 天实绩，请补齐后再试。')
+  const miss=x.missing||x.days.findIndex(v=>v==null)+1
+  if(miss)return stop(4,'M2',x.id+' 店 11 月 '+miss+' 日的销售记录还没到齐。请补齐后点“补跑本期”。')
+ }
+ trace(r,4,'M2',list.length+' 家门店 × 11 天，实绩已到齐')
+ if(sim==='duplicate'||new Set(list.map(x=>x.id)).size!==list.length)return stop(5,'M3','发现重复记录，请核对门店与支付日后补跑。')
+ if(sim==='short'||list.some((x,i)=>x.id!==t.stores[i]))return stop(5,'M3','返回门店与预约范围不一致，请重新取数。')
+ if(list.some(x=>x.days.some(v=>v<0||!Number.isSafeInteger(v))||x.target<0))return stop(5,'M3','存在负数或无效金额，请更正数据后补跑。')
+ const rows=list.map(x=>{
+  const a=x.days.reduce((n,v)=>n+v,0),ok=x.target>0
+  return {...clone(x),a,gap:ok?x.target-a:null,why:ok?'':x.target===null?'未填目标':'目标为零'}
+ })
+ const ranked=rows.filter(x=>!x.why),excluded=rows.filter(x=>x.why)
+ if(!ranked.length)return stop(5,'M3',excluded.map(x=>x.id+' 店'+x.why).join('，')+'。请补充有效销售目标后再试。')
+ const diff=t.order==='gap_desc'?(x,y)=>y.gap-x.gap:(x,y)=>x.a*y.target-y.a*x.target
+ ranked.sort(diff)
+ const behind=ranked.filter(x=>x.gap>0),leaders=behind.filter(x=>diff(x,behind[0])===0).map(x=>x.id)
+ trace(r,5,'M3','T11 · '+ranked.length+' 家可比，'+behind.length+' 家未达标，'+excluded.length+' 家不可比')
+ const facts=[],checks=[]
+ for(const x of behind){
+  const k=x.id
+  if(!['A','B'].includes(k)){facts.push({id:k,issue:'缺少已审核的拆解公式'});trace(r,6,'M1',k+' 店无公式','保留缺口');continue}
+  const ref=k==='A'?'F11':'P11'
+  trace(r,6,'M1',k+' 店 · 读取缺口公式');trace(r,6,'M3',k+' 店 · 读取计划和实际值')
+  const plan=k==='A'?50000:4000,actual=k==='A'?(sim==='bad'?40500:40000):3000
+  const unit=k==='A'?20:100,contribution=(plan-actual)*unit
+  const mismatch=contribution!==x.gap?'拆解合计与缺口不一致':plan*unit!==x.target||actual*unit!==x.a?'拆解来源与本次目标或实绩不一致':''
+  const issue=mismatch||(k==='A'&&sim==='lost'?'缺少可核对的来源':'')
+  trace(r,6,'M4',k+' 店 · '+(mismatch||'计划、实绩和贡献合计均已核对'),mismatch?'保留缺口':'通过')
+  if(!mismatch)checks.push([issue||ref+' · 拆解来源已核对',issue?'隐藏判断':'通过'])
+  facts.push(issue?{id:k,issue}:{id:k,ref,plan,actual,contribution})
+ }
+ checks.forEach(([text,status])=>trace(r,7,'M5',text,status))
+ if(sim==='noCore'){trace(r,7,'M5','无法读取来源 T11','停止');return {issue:'暂时查不到门店对标表，请恢复数据来源后补跑。'}}
+ const total=sum(rows,'a'),paid=sum(ranked,'a'),target=sum(ranked,'target')
+ if(paid+sum(excluded,'a')!==total||ranked.some(x=>x.a+x.gap!==x.target))return stop(7,'M5','对标金额核对未通过，请复核明细。')
+ trace(r,7,'M5',sim==='conflict'?'文字与表格不一致，已撤下解读':'已核对 T11、期间、范围、金额与排序'+(excluded.length?'和 E11':''),sim==='conflict'?'仅保留表格':'通过')
+ return {sample,stores:t.stores,order:t.order,rows,ranked,excluded,behind,leaders,total,paid,target,facts,tableOnly:sim==='conflict',updated:sample?cutoff:state.updated,batch:sample?0:state.batch,at:state.now}
+}
+function finish(t,r,status,message){
+ t.status=status;t.message=message;r.end=status;r.message=message;save();return message
+}
+function suspend(t,r){
+ trace(r,3,'M7','权限变更，停止本次任务','暂停')
+ return finish(t,r,'权限待确认','门店权限已变化。请按当前权限重新确认范围。')
+}
+function deliver(t,r,payload){
+ if(!can(t.stores))return suspend(t,r)
+ const kind=payload.issue?'提醒':'初稿',receipt=t.id+'/'+t.period[1]+'/'+kind
+ const existing=state.mail.find(m=>m.receipt===receipt)
+ if(existing){
+  trace(r,8,'M8','已有同类回执，不重复发送','跳过')
+  return finish(t,r,kind==='初稿'?'已送达':'待补数据',payload.issue||'本期已送达。')
+ }
+ const sim=state.scenario
+ if(sim==='unknown'){
+  trace(r,8,'M8','回执不明，停止重发','待核实');t.pending={receipt,kind,payload}
+  return finish(t,r,'回执待查','无法确认是否已送达。请核对回执，暂不重发。')
+ }
+ if(sim==='retry'||sim==='fail'){
+  trace(r,8,'M8','首次发送明确失败，重试一次','失败')
+  if(sim==='fail'){trace(r,8,'M8','重试失败，已停止','失败');return finish(t,r,'发送失败','发送两次均失败。请恢复投递服务后补跑。')}
+ }
+ return received(t,r,{receipt,kind,payload})
+}
+function received(t,r,m){
+ if(!can(t.stores))return suspend(t,r)
+ if(!state.mail.some(x=>x.receipt===m.receipt))state.mail.unshift({...m,task:t.id,stores:t.stores,at:state.now})
+ trace(r,8,'M8','本人收件箱 · '+m.receipt,'已送达')
+ if(m.kind==='初稿')t.receipt=m.receipt
+ return finish(t,r,m.kind==='初稿'?'已送达':'待补数据',m.payload.issue||'初稿已送到本人收件箱，等待运营审核。')
+}
+function runTask(t,manual=false){
+ const r=startLog(t,manual?'补跑':'到点执行')
+ trace(r,3,'M7','核对任务状态与预约时间')
+ if(!can(t.stores))return suspend(t,r)
+ const skip=text=>{trace(r,3,'M8',text,'跳过');r.end='跳过';r.message=text;save();return text}
+ if(t.receipt)return skip('本期初稿已送达，已跳过重复投递。')
+ if(t.pending)return skip('回执待查，请先核实。')
+ if(state.now<t.run_at||['已暂停','已取消','权限待确认'].includes(t.status))return skip('尚未到点或任务未启用。')
+ trace(r,3,'M8','未找到本期初稿回执')
+ return deliver(t,r,calculate(t,r))
+}
+function advance(next){
+ if(next<state.now)return
+ state.now=next
+ const due=state.tasks.filter(t=>t.status==='已预约'&&t.run_at<=next)
+ due.forEach(t=>runTask(t))
+ if(due.length)state.current=due[0].id
+ save();return due.length
+}
+
+function title(i,t){return '<div class="sectionTitle">'+I(i)+'<h2>'+t+'</h2></div>'}
+function field(name,body,id=''){return '<div class="field"><label '+(id?'for="'+id+'"':'')+'>'+name+'</label>'+body+'</div>'}
+function modal(title,body,buttons=''){
+ const el=$('#modal')
+ el.innerHTML='<header class="between"><h2 id="dlgtitle">'+title+'</h2>'+ic('close','x','关闭')+'</header><div class="body">'+body+'<p class="err" role="alert" id="err"></p></div><footer class="row">'+(buttons||b('close','完成','primary'))+'</footer>'
+ if(!el.open)el.showModal()
+ el.scrollTop=0
+}
+function toast(text){const el=$('#toast');el.textContent=text;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.textContent='',3300)}
+function error(text){const el=$('dialog[open] #err')||$('#formerr');if(el){el.textContent=text;el.scrollIntoView({block:'nearest'})}else toast(text)}
+function ref(k){const label={T11:'查看日明细',E11:'查看目标',F11:'查看客流',P11:'查看订单'}[k];return b('ref:'+k,label,'ref','','',label)}
+function reportHtml(h,stamp=''){
+ if(h.issue)return '<article class="paper report">'+empty('bell','固定样例 · 暂无可比门店',esc(h.issue)+' 到点将重新读取模拟数据。')+'</article>'
+ activeReport=h
+ const {rows,ranked,behind,leaders,excluded,facts}=h
+ const first=leaders.map(k=>k+' 店').join('、')
+ const lead=first?(leaders.length>1?first+' 并列首位':'先核查 '+first)+(h.order==='gap_desc'?'，销售缺口 '+fmt(behind[0].gap)+' 万元':'，达成率 '+pct(behind[0].a,behind[0].target)):'可比门店均已达标'
+ const factText=x=>x.issue?x.id+' 店暂缺拆解依据，'+x.issue+'。':x.id+' 店比计划少 '+(x.id==='A'?'1 万进店人次':'1,000 单')+'，对应缺口 '+fmt(x.contribution)+' 万元。 '+ref(x.ref)
+ const tableRows=[...behind,...ranked.filter(x=>x.gap<=0)]
+ const suggestions=behind.map(x=>{
+  const f=facts.find(y=>y.id===x.id)
+  return x.id+' 店'+(f?.issue?'请核对销售记录与拆解依据。':x.id==='A'?'请核对商场客流与逐日进店记录。':'请核对支付订单和取消记录。')
+ })
+ const stat=(k,v,unit)=>'<div><span class="sub">'+k+'</span><b>'+v+'<small>'+unit+'</small></b></div>'
+ return '<article class="paper report"><section class="hero"><div class="between">'+title('report',h.sample?'报告预览':'双十一门店复盘初稿')+tag(h.sample?'样例 · 不投递':'待审核',h.sample?'':'good')+'</div><div class="sub gap">2026.11.01 – 11.11　·　'+scope(h.stores)+'　·　支付金额</div>'+
+ '<div class="sub">'+(h.sample?'预览采用固定样例，运行时重新取数':'数据截至 '+printTime(h.updated))+'</div></section>'+
+ (h.tableOnly?'<section><div class="note warn">解读与对标表不符，仅保留已核实的表格。</div></section>':
+ '<section><div class="between"><h3>复盘结论</h3></div><div class="stats">'+stat('门店总实绩',fmt(h.total),'万元')+stat('可比店达成率',pct(h.paid,h.target),'')+stat('未达标门店',behind.length,' / '+ranked.length+' 家')+'</div><div class="note"><b>'+lead+'。</b><br>可比店实绩 '+fmt(h.paid)+' 万元，目标 '+fmt(h.target)+' 万元。</div></section>')+
+ '<section><div class="between"><h3>门店对标</h3><span class="sub">'+orderName(h.order)+' · 万元 '+ref('T11')+'</span></div>'+
+ table(['门店','目标','实绩','缺口','达成率'],tableRows.map(x=>['<b>'+x.id+' 店</b>',fmt(x.target),fmt(x.a),x.gap>0?'<span class="warn">'+fmt(x.gap)+'</span>':'已达标','<div class="meter"><div class="bar"><div style="width:'+Math.min(100,x.a/x.target*100)+'%"></div></div><span>'+pct(x.a,x.target)+'</span></div>']))+
+ (excluded.length?'<p class="sub">'+excluded.map(x=>x.id+' 店 '+fmt(x.a)+' 万元（'+x.why+'）').join('、')+'，计入实绩，不参与排名。 '+ref('E11')+'</p>':'')+'</section>'+
+ (h.tableOnly?'':'<section><h3>已核实的发现</h3><div class="gap">'+(facts.length?facts.map(x=>'<p>'+factText(x)+'</p>').join(''):'没有未达标门店，无须拆解缺口。')+'</div></section><section><h3>下一步核查</h3><div class="gap">'+(suggestions.length?suggestions.map(x=>'<p>'+x+'</p>').join(''):'本次没有待核查的销售缺口。')+'</div></section>')+
+ '<section class="sub">'+(stamp?esc(stamp)+'<br>':'')+'按支付日统计，不扣退款 · 本地模板生成 · 仅供本人核对</section></article>'
+}
+function showSource(id){
+ const h=activeReport
+ if(!h||!can(h.stores))return toast('权限已变化，无法读取原报告。')
+ let html=kv('统计期','2026 年 11 月 1 日至 11 日')+kv('门店范围',scope(h.stores))+kv('口径','TRD_GMV v1.0 · 不扣退款')+kv('数据',h.sample?'预览样例':'批次 #'+h.batch+' · '+printTime(h.updated))+hr
+ if(id==='T11'){
+  html+='<h3>支付日明细 · 万元</h3>'+table(['日期',...h.rows.map(x=>x.id+' 店')],Array.from({length:11},(_,i)=>['11 月 '+(i+1)+' 日',...h.rows.map(x=>fmt(x.days[i]))]).concat([['合计',...h.rows.map(x=>fmt(x.a))]]))+
+  '<div class="note">实绩合计 '+fmt(h.total)+' 万元。可比店达成率 = '+fmt(h.paid)+' ÷ '+fmt(h.target)+' = '+pct(h.paid,h.target)+'。</div>'
+ }else if(id==='E11'){
+  html+=h.excluded.map(x=>kv(x.id+' 店',x.why+'，实绩 '+fmt(x.a)+' 万元')).join('')
+ }else{
+  const x=h.facts.find(x=>x.ref===id);if(!x)return
+  const a=id==='F11'
+  html+=kv('门店',x.id+' 店')+kv(a?'计划进店人次':'计划支付订单',x.plan.toLocaleString())+kv(a?'实际进店人次':'实际支付订单',x.actual.toLocaleString())+(a?kv('计划与实际转化率','均为 20%'):'')+kv('计划与实际客单价','均为 100 元')+'<p class="note gap">'+(a?'（50,000 − 40,000）× 20%':'（4,000 − 3,000）')+' × 100 元 = '+fmt(x.contribution)+' 万元</p>'
+ }
+ modal(id+' · '+({T11:'门店销售对标表',E11:'目标完整性记录',F11:'进店人次',P11:'支付订单'})[id],html)
+}
+const pages={home:['自动化任务','clock'],inbox:['我的收件箱','bell'],logs:['执行记录','history']}
+function recentTask(t){
+ const info=!can(t.stores)?'范围受限':(updatedSinceReminder(t)?'待补跑':t.status)+' · '+t.run_at.slice(5,10).replace('-','/')+' '+t.run_at.slice(11)
+ const title='#'+t.id+' 双十一复盘'+(can(t.stores)?' · '+(t.order==='rate_asc'?'达成率':'缺口'):'')
+ return b('task:'+t.id,'<span class="cut">'+title+'<small>'+info+'</small></span>','hist '+(state.screen==='home'&&state.current===t.id?'on':''),'file')
+}
+function nav(){
+ return '<nav class="nav"><div class="row brand">'+logo+'<b>Data Agent</b></div>'+b('new','新建任务','primary new','plus')+Object.entries(pages).map(([id,[t,i]])=>b('page:'+id,t+(id==='inbox'&&visibleMail().length?tag(visibleMail().length,'good'):''),'tab '+(state.screen===id?'on':''),i)).join('')+hr+'<div class="section">最近任务</div>'+
+ (state.tasks.map(recentTask).join('')||'<p class="sub" style="padding:6px 12px">还没有预约</p>')+
+ '<div class="bottom">'+b('data','模拟数据','tab','db')+b('reset','重置演示','tab','refresh')+'<div class="profile row"><div class="avatar">林</div><div>林知夏<br><small>'+(state.access===all?'总部运营':'A 店运营')+' · 本人</small></div></div></div></nav>'
+}
+function config(){
+ return '<div class="paper">'+row(title('calendar',editing?'修改预约 #'+editing:'预约复盘')+b('request','用一句话填写','link','spark'),'between')+
+ field('复盘活动',select('campaign',[['','请选择活动'],[campaign,'双十一门店大促 · 2026'] ],draft.campaign_id),'campaign')+
+ '<p class="hint">统计期　2026 年 11 月 1 日至 11 日</p>'+
+ field('门店范围','<div class="choice">'+[...state.access].map(k=>'<label><input type="checkbox" name="shop" value="'+k+'" '+(draft.stores.includes(k)?'checked':'')+'>'+k+' 店</label>').join('')+'</div>')+
+ field('出稿时间 · 北京时间（仅一次）','<input type="datetime-local" min="'+plusMinutes(state.now,1)+'" id="when" value="'+draft.run_at+'">','when')+
+ field('优先核查',select('order',[['gap_desc','销售缺口最大的店'],['rate_asc','达成率最低的店']],draft.order),'order')+
+ '<div class="box sp">'+kv('销售口径','支付金额 · 不扣退款')+kv('投递至','林知夏 · 本人收件箱')+'</div><p class="err" id="formerr"></p><div class="wrap sp">'+(editing?b('discard','放弃修改'):'')+b('preview',editing?'核对修改':'预览并核对任务',editing?'primary':'primary wide','report')+'</div></div>'
+}
+function receiptFor(t){return state.mail.find(m=>m.task===t.id&&m.kind==='初稿')}
+function viewPreview(){
+ const same=duplicate(draft),old=original()
+ const changes=(label,value,oldValue)=>kv(label,old&&oldValue!==value?'<span class="prior">'+oldValue+'</span> → <b class="accent">'+value+'</b>':value)
+ const info=changes('出稿时间',printTime(draft.run_at),old&&printTime(old.run_at))+kv('统计日期','11 月 1 日至 11 日')+changes('门店',scope(draft.stores),old&&scope(old.stores))+changes('优先核查',orderName(draft.order),old&&orderName(old.order))+kv('口径','支付金额 · 不扣退款')+kv('收件人','林知夏 · 本人')
+ const note=same?'任务 #'+same.id+' 与本次设置完全相同，当前'+same.status+'。'+(old?'原预约仍保留。':'无需重复预约。'):old?(old.status==='已暂停'?'保存后仍暂停，继续任务后才会出稿。':'保存后按新设置出稿，原预约不再单独执行。'):'确认后仅预约一次。出稿时重新取数，遇到缺数先提醒。'
+ const action=same?b('task:'+same.id,'查看已有任务','primary','clock'):b('book',old?'保存修改':'确认预约','primary','ok')
+ return '<section class="paper">'+title(same?'info':'check',same?'已有相同预约':old?'核对预约修改':'请确认预约')+'<div class="sub gap">北京时间</div>'+info+'<p class="note gap '+(same?'warn':'')+'">'+note+'</p><div class="err" id="formerr"></div><div class="wrap sp">'+b('back','返回修改')+action+'</div></section>'
+}
+function updatedSinceReminder(t){
+ return t.status==='待补数据'&&state.logs.find(r=>r.task===t.id&&r.end==='待补数据')?.batch<state.batch
+}
+function showTask(t){
+ const access=can(t.stores),done=!!t.receipt,waiting=t.status==='已预约',paused=t.status==='已暂停',cancelled=t.status==='已取消'
+ const buttons=[]
+ if(access&&!done&&!cancelled){
+  if(t.pending)buttons.push(b('resolve','核对回执','primary','check'))
+  else if(waiting)buttons.push(b('edit','修改预约','soft','calendar'),b('pause','暂停任务','btn','stop'))
+  else if(paused)buttons.push(b('resume','继续任务','primary','clock'),b('edit','修改预约','btn','calendar'))
+  else if(t.status==='权限待确认')buttons.push(b('rebook','重新确认范围','primary'))
+  else if(t.status!=='待补数据')buttons.push(b('rerun','补跑本期','primary','refresh'))
+  if(!t.pending)buttons.push(b('cancel','取消任务','btn'))
+ }else if(!access&&!cancelled&&!done&&!t.pending)buttons.push(b('rebook','重新确认范围','primary'))
+ if(done&&access)buttons.push(b('mail:'+t.id,'查看收件箱初稿','primary','report'))
+ return '<div class="stack"><section class="paper">'+row(title('clock','双十一门店复盘 #'+t.id)+tag(!access?'范围受限':updatedSinceReminder(t)?'待补跑':t.status,done||waiting?'good':'gold'),'between')+
+ '<div class="sp">'+kv('统计期','11 月 1 日至 11 日')+kv('预约出稿',printTime(t.run_at))+kv('门店范围',access?scope(t.stores):'请重新确认')+kv('优先核查',orderName(t.order))+kv('统计指标','支付金额 · 不扣退款')+kv('收件人','林知夏 · 本人')+'</div>'+(access&&t.status==='待补数据'?'':'<div class="note gap '+(done||waiting?'':'warn')+'">'+(access?esc(t.message):'当前权限无法读取这份任务，请按授权范围重新预约。')+'</div>')+'<div class="wrap sp">'+buttons.join('')+'</div></section>'+logList(t.id,1)+'</div>'
+}
+function logList(id=0,limit=0){
+ const logs=state.logs.filter(r=>!id||r.task===id).slice(0,limit||undefined)
+ return '<section class="paper">'+row(title('history',limit?'执行详情':'执行记录')+(limit?b('page:logs','查看全部','link'):'<span class="sub">按时间倒序 · 本地模拟 MCP</span>'),'between')+
+ (logs.map((r,i)=>'<details class="logrow" '+(!i&&!limit?'open':'')+'><summary>'+printTime(r.at)+'　'+r.action+(r.task?' #'+r.task:'')+' · '+(can(r.stores)?r.end:'范围受限')+'</summary>'+
+ (can(r.stores)?'<p class="sub gap">记录 R'+r.id+' · 批次 #'+r.batch+' · '+r.version+'</p><div class="trail">'+r.steps.map(x=>'<p>'+esc(x.desc)+'<small>步骤 '+x.step+' · '+x.id+' '+names[x.id]+' · '+x.status+' · '+x.ref+'</small></p>').join('')+'</div>'+(r.message?'<p class="sub">'+esc(r.message)+'</p>':'')+(limit&&task()?.receipt?'<div class="gap">'+b('rerun','检查重复投递','btn','refresh')+'</div>':''):'<p class="sub gap">当前权限无法查看详细记录。</p>')+'</details>').join('')||empty('history','还没有执行记录','预览、预约或出稿后可在这里查看。'))+'</section>'
+}
+function empty(icon,t,desc){return '<div class="empty">'+I(icon)+'<h3>'+t+'</h3><p class="sub">'+desc+'</p></div>'}
+function visibleMail(){return state.mail.filter(x=>can(x.stores))}
+function reminderStatus(t){
+ if(!t||!can(t.stores))return '范围受限'
+ if(t.receipt)return '已解决'
+ if(t.status==='已取消')return '已取消'
+ if(t.pending)return '回执待查'
+ if(updatedSinceReminder(t))return '待补跑'
+ return t.status
+}
+function recovery(t,inbox=false){
+ const status=reminderStatus(t),ready=status==='待补跑',latest=t.message||''
+ if(status==='范围受限')return empty('shield',status,'请按授权范围重新确认。')
+ if(status==='已解决')return title('check','已解决 · 本期初稿已送达')+'<p class="sub gap">'+printTime(receiptFor(t).at)+' 已补跑成功，统计期仍为 11 月 1 日至 11 日。</p><div class="wrap sp">'+b('mail:'+t.id,'查看本期初稿','primary','report')+'</div>'
+ if(status==='已取消')return title('info','任务已取消')+'<p class="sub gap">无需补跑。</p>'
+ if(t.pending||status==='权限待确认')return title('info',status)+'<div class="wrap sp">'+b('task:'+t.id,'前往任务处理','primary')+'</div>'
+ const fromSettings=['basis','off','duplicate','short','noCore','fail'].includes(state.scenario)
+ const fix=fromSettings?b('settings','检查演示设置',ready?'btn':'soft','sliders'):b('data','检查模拟数据',ready?'btn':'soft','db')
+ const retry=b(inbox?'rerun:'+t.id:'rerun','补跑本期',ready?'primary':'btn','refresh')
+ const heading=ready?'数据已更新，等待补跑':status==='发送失败'?'初稿发送失败':latest.includes('销售记录')?'等待补齐数据':'本期暂未出稿'
+ const detail=ready?'重新核对 11 月 1 日至 11 日的数据，确认齐全后生成初稿。':latest
+ return title(ready?'refresh':'bell',heading)+'<p class="note sp '+(ready?'':'warn')+'">'+esc(detail)+'</p><div class="wrap sp">'+(ready?retry+fix:fix+retry)+(!inbox?b('nextday','推进到次日','link','calendar'):'')+'</div>'
+}
+function envelope(m){
+ if(m.kind==='初稿')return reportHtml(m.payload,printTime(m.at)+' 已送达本人收件箱')
+ const t=state.tasks.find(x=>x.id===m.task)
+ const history=reminderStatus(t)!=='待补数据'||t.message!==m.payload.issue
+ return '<section class="paper">'+recovery(t,true)+'<p class="sub sp">双十一门店复盘 #'+m.task+' · 统计 11 月 1 日至 11 日</p>'+(history?'<details class="logrow"><summary>'+printTime(m.at)+' 的原始提醒</summary><p class="sub gap">'+esc(m.payload.issue)+'</p></details>':'')+'</section>'
+}
+function mailItem(m,i){
+ const t=state.tasks.find(x=>x.id===m.task),report=m.kind==='初稿',status=report?'待审核':reminderStatus(t)
+ return b('open:'+i,'<span class="mini">'+I(report?'report':'bell')+'</span><span class="grow"><b>双十一门店复盘 · '+m.kind+' #'+m.task+'</b><span class="sub">'+printTime(m.at)+' · '+scope(m.stores)+' · '+orderName(t.order)+'</span></span>'+tag(status,status==='已解决'||report?'good':status==='已取消'?'':'gold')+I('right'),'item')
+}
+function mailbox(){
+ const mail=visibleMail()
+ if(viewId&&mail[viewId-1])return '<div class="compact stack">'+row(b('page:inbox','返回收件箱','btn','back')+b('task:'+mail[viewId-1].task,'查看任务','link'),'between')+envelope(mail[viewId-1])+'</div>'
+ return '<section class="paper compact">'+title('bell','我的收件箱')+(mail.map(mailItem).join('')||empty('bell','收件箱为空','任务到点后，复盘初稿或缺数提醒会出现在这里。'))+'</section>'
+}
+
+function taskBody(t){
+ if(!can(t.stores))return '<div class="paper">'+empty('shield','门店权限已变化','已隐藏原任务的数据和来源。')+'</div>'
+ const m=receiptFor(t)
+ if(m)return envelope(m)
+ if(t.status==='待补数据')return '<section class="paper needs-action">'+recovery(t)+'</section>'
+ if(t.status==='回执待查'||t.status==='发送失败'||t.status==='已取消')return '<section class="paper">'+empty('info',t.status,esc(t.message))+'</section>'
+ return reportHtml(calculate(t,null,true))
+}
+function band(){
+ const todo=state.tasks.filter(t=>t.status==='已预约').sort((x,y)=>x.run_at.localeCompare(y.run_at))[0]
+ const next=todo&&todo.run_at
+ if(editing)return '<div class="between band"><div class="row">'+I('calendar')+'修改任务 #'+editing+' · 保存前，原预约保持不变。</div>'+'<span class="sub">'+printTime(state.now)+' · 北京时间</span>'+'</div>'
+ let text=next?'下一次出稿　'+printTime(next)+(state.tasks.length>1?' · 任务 #'+todo.id:''):'设置任务，确认后推进演示时间，即可查看出稿结果。'
+ if(task()&&!next)text=task().receipt&&can(task().stores)?'本期初稿已送达，可在收件箱核对。':'本次演示仅在当前浏览器中运行。'
+ return '<div class="between band"><div class="row">'+I('clock')+'<div><b>模拟时钟　'+printTime(state.now)+'</b><div class="sub">'+text+'</div></div></div><div class="wrap">'+(next?b('due','推进到出稿时间','primary','right'):'')+b('clock','调整时间','btn','calendar')+'</div></div>'
+}
+function render(reset=false){
+ clearTimeout(noticeTimer);$('#toast').textContent=''
+ const old=$('main')?.scrollTop||0,t=task()
+ activeReport=null
+ const panel=state.screen==='home'?'<div class="between"><h1>'+(t?'任务详情':'双十一门店复盘')+'</h1><div class="wrap">'+(t?b('new','新建任务','btn','plus'):'')+b('data','模拟数据','btn','db')+'</div></div>'+band()+'<div class="cols">'+(t?showTask(t)+taskBody(t):(preview?viewPreview():config())+reportHtml(preview?.report||calculate({...draft,stores:draft.stores||state.access},null,true)))+'</div>':state.screen==='inbox'?mailbox():'<div class="compact">'+logList()+'</div>'
+ $('#app').innerHTML=nav()+'<main><header class="between top"><div class="row">'+b('menu','','mobile','menu',false,'菜单')+'<h3>'+pages[state.screen][0]+'</h3><span class="sub hide">　/　服饰连锁 · 经营分析</span></div><div class="row"><span class="badge"><i class="dot"></i>离线演示</span>'+b('settings','演示设置','btn','sliders')+'</div></header><div class="stage">'+panel+'<div class="foot">2026 年 · 北京时间　｜　模拟工具与站内收件箱，未连接真实数仓或消息服务</div></div></main>'
+ $('main').scrollTop=reset?0:old
+}
+function readDraft(){
+ if(!$('#campaign'))return
+ draft={campaign_id:$('#campaign').value,stores:$$('input[name=shop]:checked').map(el=>el.value).join(''),run_at:$('#when').value,order:$('#order').value}
+}
+function syncExample(){
+ if(!$('#campaign')||task()||preview||state.screen!=='home')return
+ readDraft()
+ const area=$('.cols>.report')
+ if(!area)return
+ if(!draft.stores||!draft.campaign_id){area.innerHTML=empty('report','等待选择活动和门店','选择后可查看样例。');return}
+ const h=calculate(draft,null,true)
+ area.outerHTML=reportHtml(h)
+}
+function go(id,t=state.current){
+ editing=0;preview=null;viewId=0;state.screen=id;state.current=t;save();render(true);syncExample()
+}
+function newTask(){draft=blankDraft();draft.stores=state.access;go('home',0)}
+function openSettings(){
+ modal('演示设置','<p class="sub">更改模拟运行条件，已投递的报告仍保留原始快照。</p>'+
+ field('本人可查看的门店',select('access',[[all,'总部运营 · 四家门店'],['A','单店运营 · 仅 A 店']],state.access),'access')+
+ field('工具与投递状态',select('scenario',Object.entries(scenarios),state.scenario),'scenario')+
+ '<p class="hint">门店销售额、目标和缺失日期可在“模拟数据”中修改。</p>',
+ b('reset','重置演示','btn','refresh')+b('settingsOK','保存设置','primary'))
+}
+function openData(){
+ const list=[...state.access].map(k=>state.rows[k])
+ modal('模拟数据 · 双十一','<p class="sub">按万元填写。目标留空表示未填。销售为零表示确认无交易，缺记录请单独选日期。</p>'+
+ table(['门店','目标','实绩','缺记录的日期'],list.map(x=>[x.id+' 店','<input type="number" step="0.0001" min="0" aria-label="'+x.id+' 店目标" id="target'+x.id+'" placeholder="未填" value="'+(x.target===null?'':x.target/10000)+'">','<input type="number" required min="0" step="0.0001" aria-label="'+x.id+' 店实绩" id="paid'+x.id+'" value="'+x.days.reduce((a,b)=>a+b,0)/10000+'">',select('miss'+x.id,[[0,'已到齐'],...Array.from({length:11},(_,i)=>[i+1,'11 月 '+(i+1)+' 日'])],x.missing) ]))+
+ '<p class="sub gap">改总额后按原比例分配到 11 天。计划客流和订单证据保持原样，与新目标或实绩对不上时会隐藏该项拆解。</p>'+
+ '<div class="wrap sp">'+b('defaultData','恢复样例值','btn','refresh')+(state.access.includes('B')?b('missingB','模拟 B 店缺最后一天','soft'):'')+'</div>',b('close','取消')+b('dataOK','保存数据','primary'))
+}
+function saveData(){
+ const updated=clone(state.rows)
+ for(const k of state.access){
+  const a=$('#paid'+k),t=$('#target'+k),v=updated[k]
+  if(!a.value||![a,t].every(x=>x.validity.valid&&+x.value<=10000000))return error('请检查 '+k+' 店金额。实绩必填，金额应为非负数，最多四位小数。')
+  v.target=t.value===''?null:Math.round(t.value*10000)
+  v.missing=+$('#miss'+k).value
+  const total=Math.round(a.value*10000),weights=sourceData()[k].days,w=weights.reduce((a,b)=>a+b,0)
+  let assigned=0,frac=0
+  v.days=weights.map((n,i)=>{frac+=n;const y=i===10?total:Math.round(total*frac/w);const d=y-assigned;assigned=y;return d})
+ }
+ state.rows=updated;state.batch++;state.updated=state.now;preview=null;save()
+ return ''
+}
+function showRequest(){
+ modal('用一句话填写','<label for="request">想在哪个时间收到哪场活动的复盘？</label><textarea id="request">双十一结束后第二天早上 9 点，把四家店的复盘报告发给我。</textarea><p class="sub">可填双十一、A 至 D 店和次日时间。默认先看销售缺口，也可说“按达成率从低到高排”。</p>',b('close','取消')+b('extract','填入任务','primary','spark'))
+}
+function extract(chosenOrder){
+ const numerals='零一二三四五六七八九'
+ const q=$('#request').value.normalize('NFKC').replace(/\s/g,'').replace(/两点/g,'二点').replace(/[零一二三四五六七八九十]{1,3}(?=点|分)/g,v=>{
+  if(v.includes('十')){const [a,z]=v.split('十');return String((a?numerals.indexOf(a):1)*10+(z?numerals.indexOf(z):0))}
+  return [...v].map(c=>numerals.indexOf(c)).join('')
+ }).replace(/点半/g,'点30分').replace(/点一刻/g,'点15分')
+ if(!/双十一|双11/.test(q))return error('要复盘哪场活动？当前可选 2026 年双十一。')
+ if(/去年|明年|上年|20(?!26)\d\d年|每[天日月周]|发给(?!我|本人)|群里|群发|抄送|转发|退款|净销售|利润|绕过|排除|除[了去]|不要|不看|[E-Z]店/i.test(q))return error('无法按这句话预约。请在表单中确认本次活动、授权门店和支付金额，仅投递给本人。')
+ const range=/([A-D])(?:门?店)?(?:至|到|[-~～—])([A-D])门?店/gi
+ const expanded=q.toUpperCase().replace(range,(_,a,z)=>{
+  const i=all.indexOf(a),j=all.indexOf(z)
+  return [...all.slice(Math.min(i,j),Math.max(i,j)+1)].map(k=>k+'店').join('、')
+ })
+ const remaining=expanded.replace(/四家?(?:门)?店|全部门店|所有门店|各店|[A-D]门?店|哪家(?:门)?店|(?:最低|最大)的(?:门)?店|门店复盘/g,'')
+ if(remaining.includes('店')||/[A-Z](?:至|到|[-~～—])/.test(remaining))return error('有门店未识别。请用 A 店、B 店、C 店、D 店或在表单中勾选范围。')
+ const named=[...all].filter(k=>new RegExp(k+'(?=店|门店|、|和|与|,)','i').test(expanded)).join('')
+ const group=/四家?(?:门)?店/.test(q)?all:/所有门店|全部门店|各店/.test(q)?state.access:''
+ const only=expanded.match(/(?:只看|只要|只查|仅看|仅限|只统计|仅统计)((?:[A-D](?:门?店)?(?:、|和|与|,)?)+)/)
+ const stores=only?[...all].filter(k=>only[1].includes(k)).join(''):group||named
+ if(group&&named&&!only&&named!==group)return error('同时提到了多家门店和指定门店，请在表单里勾选本次要看的门店。')
+ if(/(?:达成率|完成率)(?:从高到低|最高|降序)|缺口(?:最小|从小到大|升序)|最低缺口|销售额最高/.test(q))return error('支持先看缺口最大的店或达成率最低的店，请在表单选择。')
+ const clauses=q.split(/[,。；;！!？?]|顺便|同时|另外|也看|并且|再看/)
+ const priority=clauses.filter(c=>/按|排序|排在|优先|先看|先核查|排第/.test(c))
+ const focus=priority.length?priority.join('，'):clauses.filter(c=>!/(?:附上|列出|显示|展示|看看|带上)/.test(c)).join('，')
+ const rate=/(?:达成率|完成率)/.test(focus),gap=/(?:缺口|少卖|差额)/.test(focus)
+ 
+ if(!stores)return error('要看哪些门店？例如“四家店”或“A 店和 B 店”。')
+ if(!can(stores))return error('只能选择当前有权查看的门店。')
+ const m=q.match(/(?<!\d)(\d{1,2})(?:点|:)(\d{1,2})?(?!\d)/)
+ if(!m||/点半|点[一二三四五六七八九十]|点一刻/.test(q)||!/次日|第二天|翌日|11月12日/.test(q)||+m[1]>23||+(m[2]||0)>59)return error('请写清出稿时间，例如“结束后第二天早上 9 点”。其他日期请在表单选择。')
+ const hour=+m[1]===12&&/凌晨|午夜/.test(q)?0:+m[1]+(/下午|晚上|傍晚/.test(q)&&+m[1]<12?12:0)
+ if(!chosenOrder&&rate&&gap){
+  $('#err').innerHTML='请确认先看哪家店。<div class="wrap gap">'+b('choose:gap_desc','销售缺口最大的店','btn')+b('choose:rate_asc','达成率最低的店','btn')+'</div>'
+  return '需选择排序'
+ }
+ draft={campaign_id:campaign,stores,run_at:'2026-11-12T'+String(hour).padStart(2,'0')+':'+(m[2]||'0').padStart(2,'0'),order:chosenOrder||(rate?'rate_asc':'gap_desc')}
+ return ''
+}
+function triggerAdvance(next){
+ if(!next||next<=state.now||!next.startsWith('2026-'))return error('请选择 2026 年内晚于当前模拟时间的日期和时间。')
+ const n=advance(next);$('#modal').close();go('home')
+ if(n!==1)toast(n?'已触发 '+n+' 项任务，请在收件箱查看。':'时钟已更新，暂无到期任务。')
+}
+function changeTask(t,status,text){
+ t.status=status;t.message=text
+ const r=startLog(t,status);trace(r,2,'M7',text);r.end=status;save();render()
+}
+function handle(a){
+ const [act,k]=a.split(':'),t=task(),dlg=$('#modal')
+ readDraft()
+ if(act!=='menu')$('.nav')?.classList.remove('show')
+ switch(act){
+ case 'menu':$('.nav').classList.toggle('show');return
+ case 'close':dlg.close();return
+ case 'page':go(k);return
+ case 'new':newTask();return
+ case 'edit':editTask(t);return
+ case 'discard':go('home',editing);return
+ case 'task':go('home',+k);return
+ case 'open':viewId=+k+1;render(true);return
+ case 'mail':viewId=visibleMail().findIndex(m=>m.task===+k&&m.kind==='初稿')+1;state.screen='inbox';save();render(true);return
+ case 'ref':showSource(k);return
+ case 'settings':openSettings();return
+ case 'settingsOK':
+  const priorAccess=state.access
+  state.access=$('#access').value;state.scenario=$('#scenario').value
+  if(editing&&!editable(original())){editing=0;draft=blankDraft()}
+  state.tasks.filter(t=>!can(t.stores)&&!['已取消','已送达'].includes(t.status)).forEach(x=>suspend(x,startLog(x,'权限变更')))
+  draft.stores=[...draft.stores].filter(x=>state.access.includes(x)).join('')
+  preview=null;if(priorAccess!==state.access)viewId=0;dlg.close();save();render();syncExample();toast('演示设置已更新');return
+ case 'data':openData();return
+ case 'defaultData':
+  for(const id of state.access){const x=sourceData()[id];$('#target'+id).value=x.target===null?'':x.target/10000;$('#paid'+id).value=x.days.reduce((s,v)=>s+v,0)/10000;$('#miss'+id).value=0}return
+ case 'missingB':$('#missB').value=11;return
+ case 'dataOK':if(saveData()!=='')return;dlg.close();render();syncExample();toast('已保存，下次运行使用新数据。');return
+ case 'request':showRequest();return
+ case 'choose':case 'extract':if(extract(k)!=='')return;dlg.close();render();syncExample();return
+ case 'preview':{
+  const p=previewTask(draft);if(p.issue)return error(p.issue)
+  preview=p;save();render(true);return
+ }
+ case 'back':preview=null;render(true);syncExample();return
+ case 'book':{
+  const isEdit=!!editing,issue=book(preview);if(issue)return error(issue)
+  preview=null;save();render(true);toast(isEdit?'预约修改已保存。':'已预约。推进到出稿时间即可触发。');return
+ }
+ case 'clock':modal('调整模拟时钟','<p class="sub">跨过预约时间会触发所有到期任务。暂停、取消或已执行的任务不会再次触发。</p>'+field('北京时间','<input type="datetime-local" id="nextTime" min="'+plusMinutes(state.now,1)+'" value="'+plusMinutes(state.now,1)+'">','nextTime')+'<div class="wrap gap">'+b('plusDay','向后一天','link')+'</div>',b('close','取消')+b('advance','推进时间','primary'));return
+ case 'plusDay':$('#nextTime').value=plusMinutes(state.now,1440);return
+ case 'advance':triggerAdvance($('#nextTime').value);return
+ case 'due':triggerAdvance(state.tasks.filter(x=>x.status==='已预约').map(x=>x.run_at).sort()[0]);return
+ case 'nextday':triggerAdvance(plusMinutes(state.now,1440));return
+ case 'rerun':{
+  const target=k?state.tasks.find(x=>x.id===+k):t
+  if(!target||!can(target.stores))return
+  const inbox=state.screen==='inbox',msg=runTask(target,true)
+  if(inbox){
+   const kind=target.receipt?'初稿':'提醒'
+   viewId=visibleMail().findIndex(m=>m.task===target.id&&m.kind===kind)+1
+   if(target.pending||target.status==='发送失败')return go('home',target.id)
+  }
+  render(true);if(msg.includes('跳过'))toast(msg);return
+ }
+ case 'pause':changeTask(t,'已暂停','暂停期间不执行，恢复后可按原期补跑。');return
+ case 'resume':changeTask(t,t.run_at>state.now?'已预约':'待补跑',t.run_at>state.now?'等待预约时间。':'原出稿时间已过，可按原统计期补跑。');return
+ case 'cancel':modal('取消这项预约？','取消后不会再次执行。已投递的历史消息仍然保留。',b('close','返回')+b('cancelOK','确认取消','primary'));return
+ case 'cancelOK':dlg.close();changeTask(t,'已取消','此任务已取消。');return
+ case 'rebook':{const old=t;newTask();draft.order=old.order;draft.stores=[...old.stores].filter(k=>state.access.includes(k)).join('');if(old.run_at>state.now)draft.run_at=old.run_at;render();syncExample();return}
+ case 'resolve':modal('模拟人工查回执','请按投递服务查到的结果处理。确认已送达时恢复原快照，未送达时才允许补跑。',b('notSent','确认未送达')+b('sent','确认已送达','primary'));return
+ case 'sent':case 'notSent':{
+  if(!t?.pending||!can(t.stores))return
+  const m=t.pending;delete t.pending;dlg.close()
+  if(act==='sent'){const r=startLog(t,'核实回执');received(t,r,m);render()}
+  else changeTask(t,'待补跑','已确认未送达，可以补跑。')
+  return
+ }
+ case 'reset':modal('重置本地演示？','清除本原型的任务、收件箱和执行记录，恢复四店数据及 11 月 12 日 08:59 的模拟时钟。',b('close','返回')+b('resetOK','确认重置','primary'));return
+ case 'resetOK':dlg.close();state=init();newTask();return
+ }
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-a]')
+ if(a&&!a.disabled)handle(a.dataset.a)
+ else if(!e.target.closest('.nav'))$('.nav')?.classList.remove('show')
+})
+document.addEventListener('input',e=>{if(e.target.id==='request')$('#err').textContent=''})
+document.addEventListener('change',e=>{if(e.target.closest('.cols')&&!preview&&!task()){syncExample();if($('#formerr'))$('#formerr').textContent=''}})
+render()
+</script>
+</body></html>
